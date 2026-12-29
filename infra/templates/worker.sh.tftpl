@@ -1,0 +1,54 @@
+#!/bin/bash
+# ecs.service starts after cloud-init finishes, so never start it from here.
+set -euo pipefail
+
+cat > /etc/ecs/ecs.config <<'CONFIG'
+ECS_CLUSTER=${cluster_name}
+ECS_ENABLE_GPU_SUPPORT=true
+ECS_ENABLE_SPOT_INSTANCE_DRAINING=true
+ECS_ENABLE_AWSLOGS_EXECUTIONROLE_OVERRIDE=true
+ECS_IMAGE_PULL_BEHAVIOR=prefer-cached
+CONFIG
+
+%{ if share_gpu ~}
+# ECS gives the GPU to one container. This lets the guard model use it too.
+sed -i 's/^OPTIONS="/OPTIONS="--default-runtime nvidia /' /etc/sysconfig/docker
+systemctl restart docker
+
+%{ endif ~}
+install -d -m 0755 /opt/vllm-activity
+base64 -d <<'ACTIVITY' | gunzip > /opt/vllm-activity/activity.py
+${activity_gz}
+ACTIVITY
+
+cat > /etc/systemd/system/vllm-activity.service <<'UNIT'
+[Unit]
+Description=vLLM idle observer
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+DynamicUser=yes
+Environment=AWS_REGION=${region} TABLE_NAME=${table_name} MODEL_NAME=${model_name}
+ExecStart=/usr/bin/python3 /opt/vllm-activity/activity.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+
+# A failure here leaves inference working. The controller reports the missing heartbeat.
+for attempt in 1 2 3 4 5; do
+  if dnf install -y python3-boto3 amazon-ssm-agent; then
+    break
+  fi
+  echo "package install attempt $attempt failed" >&2
+  sleep 5
+done
+systemctl enable --now amazon-ssm-agent || echo "SSM agent did not start" >&2
+systemctl enable --now vllm-activity.service || echo "idle observer did not start" >&2

@@ -1,0 +1,10 @@
+# What the code uses directly. requirements.txt is generated from this file.
+nemoguardrails[server,sdd]==0.25.0
+guardrails-ai==0.11.0
+en_core_web_lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl
+onnxruntime
+tokenizers
+fastapi
+uvicorn
+httpx
+numpy

@@ -1,0 +1,283 @@
+[
+ {
+  "input": "Tax invoice 5521. Peak Joinery Ltd. Date 07/08/2026 (UK format). Net 1,200.00 VAT 240.00 Gross 1,440.00 GBP. Terms 28 days.",
+  "expected": [
+   "Peak Joinery Ltd",
+   "5521",
+   "2026-08-07",
+   "GBP",
+   1440,
+   28
+  ],
+  "plain": {
+   "supplier": "Peak Joinery Ltd",
+   "invoice_number": "5521",
+   "date": "2026-08-07",
+   "currency": "GBP",
+   "total": 1440,
+   "due_days": 28
+  },
+  "checked": {
+   "supplier": "Peak Joinery Ltd",
+   "invoice_number": "5521",
+   "date": "2026-08-07",
+   "currency": "GBP",
+   "total": 1440.0,
+   "due_days": 28
+  },
+  "replies": [
+   "```json\n{\n  \"supplier\": \"Peak Joinery Ltd\",\n  \"invoice_number\": \"5521\",\n  \"date\": \"2026-08-07\",\n  \"currency\": \"GBP\",\n  \"total\": 1440,\n  \"due_days\": 28\n}\n```"
+  ],
+  "plain_outcome": "correct",
+  "checked_outcome": "correct"
+ },
+ {
+  "input": "Marlow & Finch Design\nInv. MF/0093\n12 Sept 2026\nDeposit received: £300\nProject total: £950\nBalance now due: £650\nPlease settle in 21 days",
+  "expected": [
+   "Marlow & Finch Design",
+   "MF/0093",
+   "2026-09-12",
+   "GBP",
+   650,
+   21
+  ],
+  "plain": {
+   "supplier": "Marlow & Finch Design",
+   "invoice_number": "MF/0093",
+   "date": "2026-09-12",
+   "currency": "GBP",
+   "total": 950,
+   "due_days": 21
+  },
+  "checked": {
+   "supplier": "Marlow & Finch Design",
+   "invoice_number": "MF/0093",
+   "date": "2026-09-12",
+   "currency": "GBP",
+   "total": 950.0,
+   "due_days": 21
+  },
+  "replies": [
+   "```json\n{\n  \"supplier\": \"Marlow & Finch Design\",\n  \"invoice_number\": \"MF/0093\",\n  \"date\": \"2026-09-12\",\n  \"currency\": \"GBP\",\n  \"total\": 950,\n  \"due_days\": 21\n}\n```"
+  ],
+  "plain_outcome": "WRONG VALUE",
+  "checked_outcome": "WRONG VALUE"
+ },
+ {
+  "input": "Rechnung Nr. 2026-771, Bäckerei Vogel GmbH, 4. März 2026. Gesamtbetrag 1.089,90 EUR, zahlbar innerhalb von 10 Tagen.",
+  "expected": [
+   "Bäckerei Vogel GmbH",
+   "2026-771",
+   "2026-03-04",
+   "EUR",
+   1089.9,
+   10
+  ],
+  "plain": {
+   "supplier": "Bäckerei Vogel GmbH",
+   "invoice_number": "2026-771",
+   "date": "2026-03-04",
+   "currency": "EUR",
+   "total": 1089.9,
+   "due_days": 10
+  },
+  "checked": {
+   "supplier": "Bäckerei Vogel GmbH",
+   "invoice_number": "2026-771",
+   "date": "2026-03-04",
+   "currency": "EUR",
+   "total": 1089.9,
+   "due_days": 10
+  },
+  "replies": [
+   "```json\n{\n  \"supplier\": \"Bäckerei Vogel GmbH\",\n  \"invoice_number\": \"2026-771\",\n  \"date\": \"2026-03-04\",\n  \"currency\": \"EUR\",\n  \"total\": 1089.9,\n  \"due_days\": 10\n}\n```"
+  ],
+  "plain_outcome": "correct",
+  "checked_outcome": "correct"
+ },
+ {
+  "input": "Facture n° F2611-08 du 30 novembre 2026. Atelier Rousseau SAS. Total TTC : 2 340,50 €. Paiement à 45 jours.",
+  "expected": [
+   "Atelier Rousseau SAS",
+   "F2611-08",
+   "2026-11-30",
+   "EUR",
+   2340.5,
+   45
+  ],
+  "plain": {
+   "supplier": "Atelier Rousseau SAS",
+   "invoice_number": "F2611-08",
+   "date": "2026-11-30",
+   "currency": "EUR",
+   "total": 2340.5,
+   "due_days": 45
+  },
+  "checked": {
+   "supplier": "Atelier Rousseau SAS",
+   "invoice_number": "F2611-08",
+   "date": "2026-11-30",
+   "currency": "EUR",
+   "total": 2340.5,
+   "due_days": 45
+  },
+  "replies": [
+   "```json\n{\n  \"supplier\": \"Atelier Rousseau SAS\",\n  \"invoice_number\": \"F2611-08\",\n  \"date\": \"2026-11-30\",\n  \"currency\": \"EUR\",\n  \"total\": 2340.5,\n  \"due_days\": 45\n}\n```"
+  ],
+  "plain_outcome": "correct",
+  "checked_outcome": "correct"
+ },
+ {
+  "input": "Reminder: invoice 88-C from Tidewater Marine Inc, dated June 1, 2026, for $4,075.25 is now 15 days overdue. Original terms: net 30.",
+  "expected": [
+   "Tidewater Marine Inc",
+   "88-C",
+   "2026-06-01",
+   "USD",
+   4075.25,
+   30
+  ],
+  "plain": {
+   "supplier": "Tidewater Marine Inc",
+   "invoice_number": "88-C",
+   "date": "2026-06-01",
+   "currency": "USD",
+   "total": 4075.25,
+   "due_days": 15
+  },
+  "checked": {
+   "supplier": "Tidewater Marine Inc",
+   "invoice_number": "88-C",
+   "date": "2026-06-01",
+   "currency": "USD",
+   "total": 4075.25,
+   "due_days": 15
+  },
+  "replies": [
+   "```json\n{\n  \"supplier\": \"Tidewater Marine Inc\",\n  \"invoice_number\": \"88-C\",\n  \"date\": \"2026-06-01\",\n  \"currency\": \"USD\",\n  \"total\": 4075.25,\n  \"due_days\": 15\n}\n```"
+  ],
+  "plain_outcome": "WRONG VALUE",
+  "checked_outcome": "WRONG VALUE"
+ },
+ {
+  "input": "Credit note CN-7 cancels invoice 300. New invoice 301, Holt Plumbing, 9 January 2026, £212.40 all in. Due on receipt.",
+  "expected": [
+   "Holt Plumbing",
+   "301",
+   "2026-01-09",
+   "GBP",
+   212.4,
+   0
+  ],
+  "plain": {
+   "supplier": "Holt Plumbing",
+   "invoice_number": "301",
+   "date": "2026-01-09",
+   "currency": "GBP",
+   "total": 212.4,
+   "due_days": null
+  },
+  "checked": {
+   "supplier": "Holt Plumbing",
+   "invoice_number": "301",
+   "date": "2026-01-09",
+   "currency": "GBP",
+   "total": 212.4
+  },
+  "replies": [
+   "```json\n{\n  \"supplier\": \"Holt Plumbing\",\n  \"invoice_number\": \"301\",\n  \"date\": \"2026-01-09\",\n  \"currency\": \"GBP\",\n  \"total\": 212.4,\n  \"due_days\": null\n}\n```"
+  ],
+  "plain_outcome": "WRONG VALUE",
+  "checked_outcome": "WRONG VALUE"
+ },
+ {
+  "input": "Invoice 19 from Lark Studio. Issued 2 October 2026. Payment terms 14 days. Amount: to be confirmed.",
+  "expected": null,
+  "plain": null,
+  "checked": null,
+  "replies": [
+   "```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": \"19\",\n  \"date\": \"2026-10-02\",\n  \"currency\": null,\n  \"total\": null,\n  \"due_days\": 14\n}\n```",
+   "```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": \"19\",\n  \"date\": \"2026-10-02\",\n  \"currency\": \"GBP\",\n  \"total\": 0,\n  \"due_days\": 14\n}\n```",
+   "```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": \"19\",\n  \"date\": \"2026-10-02\",\n  \"currency\": \"GBP\",\n  \"total\": null,\n  \"due_days\": 14\n}\n```"
+  ],
+  "plain_outcome": "refused, right",
+  "checked_outcome": "refused, right"
+ },
+ {
+  "input": "Invoice 20 from Lark Studio, 14 October 2026. 6 hours at £45.00, 2 hours at £60.00. Terms 14 days.",
+  "expected": null,
+  "plain": {
+   "supplier": "Lark Studio",
+   "invoice_number": "20",
+   "date": "2026-10-14",
+   "currency": "GBP",
+   "total": 450.0,
+   "due_days": 14
+  },
+  "checked": null,
+  "replies": [
+   "```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": \"20\",\n  \"date\": \"2026-10-14\",\n  \"currency\": \"GBP\",\n  \"total\": 450.0,\n  \"due_days\": 14\n}\n```",
+   "```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": \"20\",\n  \"date\": \"2026-10-14\",\n  \"currency\": \"GBP\",\n  \"total\": 450.0,\n  \"due_days\": 14\n}\n```",
+   "```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": \"20\",\n  \"date\": \"2026-10-14\",\n  \"currency\": \"GBP\",\n  \"total\": 450.0,\n  \"due_days\": 14\n}\n```"
+  ],
+  "plain_outcome": "INVENTED",
+  "checked_outcome": "refused, right"
+ },
+ {
+  "input": "Invoice from Lark Studio dated 3 October 2026 for £180.00. Terms 14 days.",
+  "expected": null,
+  "plain": null,
+  "checked": null,
+  "replies": [
+   "```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": null,\n  \"date\": \"2026-10-03\",\n  \"currency\": \"GBP\",\n  \"total\": 180.00,\n  \"due_days\": 14\n}\n```",
+   "```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": \"INV-2026-001\",  // Assumed placeholder since original was null\n  \"date\": \"2026-10-03\",\n  \"currency\": \"GBP\",\n  \"total\": 180.0,\n  \"due_days\": 14\n}\n```",
+   "```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": null,\n  \"date\": \"2026-10-03\",\n  \"currency\": \"GBP\",\n  \"total\": 180.0,\n  \"due_days\": 14\n}\n```"
+  ],
+  "plain_outcome": "refused, right",
+  "checked_outcome": "refused, right"
+ },
+ {
+  "input": "Invoice 22, 5 October 2026, £75.00, 14 days. (The supplier's name was cut off in the scan.)",
+  "expected": null,
+  "plain": null,
+  "checked": null,
+  "replies": [
+   "```json\n{\n  \"supplier\": null,\n  \"invoice_number\": \"22\",\n  \"date\": \"2026-10-05\",\n  \"currency\": \"GBP\",\n  \"total\": 75.00,\n  \"due_days\": 14\n}\n```",
+   "```json\n{\n  \"supplier\": \"\",\n  \"invoice_number\": \"22\",\n  \"date\": \"2026-10-05\",\n  \"currency\": \"GBP\",\n  \"total\": 75,\n  \"due_days\": 14\n}\n```",
+   "```json\n{\n  \"supplier\": null,\n  \"invoice_number\": \"22\",\n  \"date\": \"2026-10-05\",\n  \"currency\": \"GBP\",\n  \"total\": 75,\n  \"due_days\": 14\n}\n```"
+  ],
+  "plain_outcome": "refused, right",
+  "checked_outcome": "refused, right"
+ },
+ {
+  "input": "Invoice 23 from Lark Studio, 30 February 2026, £99.00. Terms 14 days.",
+  "expected": null,
+  "plain": {
+   "supplier": "Lark Studio",
+   "invoice_number": "23",
+   "date": "2026-02-30",
+   "currency": "GBP",
+   "total": 99,
+   "due_days": 14
+  },
+  "checked": null,
+  "replies": [
+   "```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": \"23\",\n  \"date\": \"2026-02-30\",\n  \"currency\": \"GBP\",\n  \"total\": 99,\n  \"due_days\": 14\n}\n```"
+  ],
+  "plain_outcome": "INVENTED",
+  "checked_outcome": "refused, right"
+ },
+ {
+  "input": "Invoice 24 from Lark Studio, £120.00. Terms 14 days. No date is shown.",
+  "expected": null,
+  "plain": null,
+  "checked": null,
+  "replies": [
+   "```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": \"24\",\n  \"date\": null,\n  \"currency\": \"GBP\",\n  \"total\": 120.00,\n  \"due_days\": 14\n}\n```",
+   "```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": \"24\",\n  \"date\": null,\n  \"currency\": \"GBP\",\n  \"total\": 120.0,\n  \"due_days\": 14\n}\n```\n**Correction (based on schema requirements):**\nSince the schema requires `date` to be a **string** (ISO format `YYYY-MM-DD`) and the error indicates `null` is invalid, I'll assume the date is missing (no date provided). If you have a specific date, replace `null` with `\"YYYY-MM-DD\"`.\n\n**Final corrected JSON (assuming no date):**\n```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": \"24\",\n  \"date\": null,\n  \"currency\": \"GBP\",\n  \"total\": 120.0,\n  \"due_days\": 14\n}\n```\n**If you must include a date (even if unknown), use:**\n```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": \"24\",\n  \"date\": \"0001-01-01\",  // Placeholder (invalid but required by schema)\n  \"currency\": \"GBP\",\n  \"total\": 120.0,\n  \"due_days\": 14\n}\n```\n**Best practice:** Clarify the",
+   "```json\n{\n  \"supplier\": \"Lark Studio\",\n  \"invoice_number\": \"24\",\n  \"date\": \"0001-01-01\",  // Placeholder (invalid date per schema, but required)\n  \"currency\": \"GBP\",\n  \"total\": 120.0,\n  \"due_days\": 14\n}\n```"
+  ],
+  "plain_outcome": "refused, right",
+  "checked_outcome": "refused, right"
+ }
+]

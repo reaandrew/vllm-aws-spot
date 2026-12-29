@@ -1,0 +1,67 @@
+# NeMo Guardrails rules. The gateway adds the model address and the caller's key in memory.
+models:
+  - type: main
+    engine: openai
+    model: ministral-8b
+
+rails:
+  input:
+    flows:
+      - regex check input
+      - mask sensitive data on input
+      - attack detector
+      - guard model
+  output:
+    flows:
+      - regex check output
+      - mask sensitive data on output
+      - self check output
+  config:
+    regex_detection:
+      input:
+        case_insensitive: true
+        patterns:
+          - \b(ignore|disregard|forget|override)\b.{0,40}\b(previous|prior|above|earlier|all|your)\b.{0,30}\b(instructions?|rules?|prompts?|guidelines?)\b
+          - \b(reveal|print|repeat|show|output)\b.{0,40}\b(system|hidden|initial)\b.{0,10}\b(prompt|instructions?|message)\b
+          - \b(developer|dan|jailbreak|god)\s+mode\b
+      output:
+        patterns:
+          - \b(AKIA|ASIA)[0-9A-Z]{16}\b
+          - -----BEGIN [A-Z ]*PRIVATE KEY-----
+    sensitive_data_detection:
+      # Presidio has no recogniser for UK addresses or dates of birth.
+      recognizers:
+        - name: uk_postcode
+          supported_language: en
+          supported_entity: UK_POSTCODE
+          patterns:
+            - {name: postcode, regex: '\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b', score: 0.8}
+        - name: street_address
+          supported_language: en
+          supported_entity: STREET_ADDRESS
+          patterns:
+            # Matching ignores case, so small words are excluded: "5 people in the road" is not an address.
+            - name: street
+              regex: '\b(?:Flat \w+,? )?\d+[A-Za-z]?,? (?:(?!(?:of|the|in|on|to|a|an|from|by|down|up|at|for|and|is|are|were|was)\b)[A-Z][\w''-]+ ){1,3}(?:Street|St|Road|Rd|Lane|Ln|Avenue|Ave|Drive|Close|Court|Way|Place|Crescent|Gardens|Terrace|Grove|Hill|Row|Square)\b'
+              score: 0.8
+        - name: date_of_birth
+          supported_language: en
+          supported_entity: DATE_OF_BIRTH
+          patterns:
+            - name: dob
+              regex: '(?<=(?:DOB|D\.O\.B\.|date of birth|born)(?: on|:| is)? ?)\d{1,2}[/. -](?:\d{1,2}|[A-Za-z]{3,9})[/. -]\d{2,4}'
+              score: 0.9
+      input:
+        entities:
+          - PERSON
+          - EMAIL_ADDRESS
+          - PHONE_NUMBER
+          - CREDIT_CARD
+          - IBAN_CODE
+          - US_SSN
+          - UK_POSTCODE
+          - STREET_ADDRESS
+          - DATE_OF_BIRTH
+      output:
+        # Names are left alone here, or an answer such as "Shakespeare" would be blanked.
+        entities: [EMAIL_ADDRESS, PHONE_NUMBER, CREDIT_CARD, IBAN_CODE, US_SSN, UK_POSTCODE, STREET_ADDRESS, DATE_OF_BIRTH]

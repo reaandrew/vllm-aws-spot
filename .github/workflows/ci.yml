@@ -1,0 +1,67 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with: {terraform_version: 1.12.0, terraform_wrapper: false}
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Terraform
+        run: |
+          terraform -chdir=infra fmt -check -recursive
+          terraform -chdir=infra init -backend=false -input=false
+          terraform -chdir=infra validate
+          terraform -chdir=infra test -var-file=terraform.tfvars.example
+      - name: Python tests
+        run: |
+          uvx --python 3.13 coverage@7.10.7 run --source=automation,scripts -m unittest discover -s tests
+          uvx --python 3.13 coverage@7.10.7 report --fail-under=70
+      - name: Lint
+        run: |
+          uvx ruff@0.13.3 check .
+          shellcheck scripts/*.sh guardrails/*.sh
+      - name: Secrets in every commit
+        run: docker run --rm -v "$PWD:/r:ro" -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/r zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git /r --redact --no-banner
+      - name: Terraform security
+        run: docker run --rm -v "$PWD:/r:ro" -w /r aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 config --severity HIGH,CRITICAL --exit-code 1 infra
+
+  guardrails:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run: {working-directory: guardrails}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv venv --python 3.12 .venv && uv pip install --require-hashes -r requirements.txt
+      - run: ./get_models.sh
+      - run: .venv/bin/python -m unittest test_guardrails test_balancer
+
+  pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Build twice and compare
+        run: |
+          scripts/build_pdf.sh && sha256sum build/report.pdf | tee first.sum
+          scripts/build_pdf.sh && sha256sum -c first.sum
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: report, path: build/report.pdf, if-no-files-found: error}

@@ -1,0 +1,10 @@
+title: Local models with vLLM
+subtitle: A brief, and the record of our experiment
+lang: en-GB
+papersize: a4
+margin: {x: 2cm, y: 2.2cm}
+fontsize: 10pt
+mainfont: Libertinus Serif
+codefont: DejaVu Sans Mono
+toc: true
+toc-depth: 1

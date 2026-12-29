@@ -1,0 +1,48 @@
+# Copy to terraform.tfvars and replace the fictional account and address.
+aws_account_id = "123456789012"
+budget_email   = "operator@example.invalid"
+# "account" counts every workload in the AWS account. In a shared account use
+# "project" once the Project cost allocation tag is active in Billing.
+budget_scope         = "account"
+workers              = 1
+instance_types       = ["g6.xlarge"]
+spot_max_price       = "0.25"
+allow_expanded_costs = false
+https                = null
+schedule_enabled     = true
+startup_cron         = "cron(0 9 ? * MON-FRI *)"
+schedule_timezone    = "Europe/London"
+idle_timeout_minutes = 30
+monthly_budget_usd   = 35
+monthly_worker_hours = 180
+reserve_usd          = 4.50
+actual_alerts_usd    = [25, 30, 35]
+
+# Model. Change these together. vllm_extra_args holds model-specific flags only.
+model_id          = "mistralai/Ministral-3-8B-Instruct-2512"
+model_revision    = "d2ff65a33fc5f72d77a65a2bc366feefd44ca320"
+served_model_name = "ministral-8b"
+vllm_extra_args = [
+  "--tokenizer-mode", "mistral",
+  "--config-format", "mistral",
+  "--load-format", "mistral",
+  "--language-model-only",
+]
+
+# Shared HTTPS access for one client address. Adds about $26.62/month even when asleep.
+# Also set allow_expanded_costs = true above.
+# https = {
+#   certificate_arn = "arn:aws:acm:eu-west-3:123456789012:certificate/00000000-0000-0000-0000-000000000000"
+#   client_ipv4     = "203.0.113.10"
+# }
+
+# Optional AI safety model beside the main one on the same GPU, on port 8001. The two shares of GPU memory are added.
+# Set here even when unused, so the tests never pick up values from a real terraform.tfvars.
+gpu_memory_utilization = 0.9
+guard_model            = null
+# On a 24 GB GPU, use 0.52 above and:
+# guard_model = {
+#   model_id               = "Qwen/Qwen3Guard-Gen-4B"
+#   revision               = "6ec42827da0c1ff11e7a49dc269d2e810d27e108"
+#   gpu_memory_utilization = 0.42
+# }

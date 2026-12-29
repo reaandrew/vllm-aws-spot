@@ -1,0 +1,28 @@
+# Fast offline checks run on every commit. Slower plan tests and coverage run on push.
+pre-commit:
+  parallel: true
+  commands:
+    # Init only the first time: with live state set up, it would need AWS sign-in.
+    fmt:
+      run: terraform -chdir=infra fmt -check -recursive
+    validate:
+      run: "{ test -d infra/.terraform || terraform -chdir=infra init -backend=false -input=false >/dev/null; } && terraform -chdir=infra validate"
+    unit:
+      run: python3 -m unittest discover -s tests
+
+# One at a time: the guardrail tests need about 2 GB of memory, and are capped at 2.5 GB.
+pre-push:
+  piped: true
+  commands:
+    plan-tests:
+      # One file at a time. Together they keep dozens of 400 MB provider processes open.
+      run: cd infra && for f in tests/*.tftest.hcl; do terraform test -var-file=terraform.tfvars.example -filter="$f" || exit 1; done
+    coverage:
+      run: uvx coverage run --source=automation,scripts -m unittest discover -s tests && uvx coverage report --fail-under=70
+    guardrails:
+      run: cd guardrails && $(command -v systemd-run >/dev/null && echo systemd-run --user --scope -q -p MemoryMax=2500M -p MemorySwapMax=0) .venv/bin/python -m unittest test_guardrails test_balancer
+
+commit-msg:
+  commands:
+    conventional:
+      run: "head -1 {1} | grep -qE '^(feat|fix|docs|style|refactor|test|chore)(\\([a-z0-9-]+\\))?!?: .+'"

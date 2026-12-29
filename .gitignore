@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.coverage
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash*.log
+infra/backend.tf
+infra/backend.hcl
+infra/.build/
+metadata.json
+.env
+guardrails/models/
+build/
+CLAUDE-SECURITY-*/

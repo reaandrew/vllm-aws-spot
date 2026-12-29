@@ -1,0 +1,15 @@
+define subflow attack detector
+  """A small model trained to spot attempts to take over an assistant. It runs on this computer."""
+  $response = execute detect_attack(text=$user_message)
+
+  if $response.is_blocked
+    bot refuse to respond
+    stop
+
+define subflow guard model
+  """Qwen3Guard, beside the main model on the worker's GPU. It looks for harmful requests."""
+  $response = execute ask_guard_model(text=$user_message)
+
+  if $response.is_blocked
+    bot refuse to respond
+    stop

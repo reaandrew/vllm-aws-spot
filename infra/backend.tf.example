@@ -1,0 +1,4 @@
+# Copy to backend.tf to store state in S3, then run init with -backend-config=backend.hcl.
+terraform {
+  backend "s3" {}
+}

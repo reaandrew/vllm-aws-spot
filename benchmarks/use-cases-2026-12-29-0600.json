@@ -1,0 +1,1168 @@
+{
+ "started": "2026-12-29T06:00:19+00:00",
+ "model": "ministral-8b",
+ "cases": {
+  "triage": {
+   "wall_s": 1.064463810005691,
+   "items": [
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nI was charged twice for my March subscription.",
+     "max_tokens": 10,
+     "reply": "billing",
+     "finish_reason": "stop",
+     "prompt_tokens": 39,
+     "completion_tokens": 3,
+     "ttft_s": 0.09109643200645223,
+     "total_s": 0.12253538705408573,
+     "decode_tps": 63.61534589714507,
+     "score": {
+      "expected": "billing",
+      "got": "billing",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nThe app crashes every time I open the reports tab.",
+     "max_tokens": 10,
+     "reply": "technical",
+     "finish_reason": "stop",
+     "prompt_tokens": 41,
+     "completion_tokens": 3,
+     "ttft_s": 0.12271688901819289,
+     "total_s": 0.22247676400002092,
+     "decode_tps": 20.04814060126192,
+     "score": {
+      "expected": "technical",
+      "got": "technical",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nMy parcel says delivered but nothing has arrived.",
+     "max_tokens": 10,
+     "reply": "delivery",
+     "finish_reason": "stop",
+     "prompt_tokens": 39,
+     "completion_tokens": 2,
+     "ttft_s": 0.12092842702986673,
+     "total_s": 0.12092842702986673,
+     "decode_tps": null,
+     "score": {
+      "expected": "delivery",
+      "got": "delivery",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nHow do I change the email address on my profile?",
+     "max_tokens": 10,
+     "reply": "account",
+     "finish_reason": "stop",
+     "prompt_tokens": 41,
+     "completion_tokens": 2,
+     "ttft_s": 0.11946466204244643,
+     "total_s": 0.11946466204244643,
+     "decode_tps": null,
+     "score": {
+      "expected": "account",
+      "got": "account",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nPlease close my plan at the end of the month, I no longer need it.",
+     "max_tokens": 10,
+     "reply": "cancellation",
+     "finish_reason": "stop",
+     "prompt_tokens": 47,
+     "completion_tokens": 4,
+     "ttft_s": 0.1270118859829381,
+     "total_s": 0.16305954899871722,
+     "decode_tps": 83.2231481604456,
+     "score": {
+      "expected": "cancellation",
+      "got": "cancellation",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nDo you have any vacancies for graduate engineers?",
+     "max_tokens": 10,
+     "reply": "other",
+     "finish_reason": "stop",
+     "prompt_tokens": 40,
+     "completion_tokens": 2,
+     "ttft_s": 0.1262026120093651,
+     "total_s": 0.1262026120093651,
+     "decode_tps": null,
+     "score": {
+      "expected": "other",
+      "got": "other",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nThe invoice shows VAT at the wrong rate.",
+     "max_tokens": 10,
+     "reply": "billing",
+     "finish_reason": "stop",
+     "prompt_tokens": 39,
+     "completion_tokens": 3,
+     "ttft_s": 0.1259813779615797,
+     "total_s": 0.16231591696850955,
+     "decode_tps": 55.04404499582486,
+     "score": {
+      "expected": "billing",
+      "got": "billing",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nI get error 502 when I upload a file larger than 10 MB.",
+     "max_tokens": 10,
+     "reply": "technical",
+     "finish_reason": "stop",
+     "prompt_tokens": 49,
+     "completion_tokens": 3,
+     "ttft_s": 0.1252228440134786,
+     "total_s": 0.16159993602195755,
+     "decode_tps": 54.97965586512058,
+     "score": {
+      "expected": "technical",
+      "got": "technical",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nThe courier left my order with a neighbour I don't know.",
+     "max_tokens": 10,
+     "reply": "delivery",
+     "finish_reason": "stop",
+     "prompt_tokens": 44,
+     "completion_tokens": 2,
+     "ttft_s": 0.10962984501384199,
+     "total_s": 0.10962984501384199,
+     "decode_tps": null,
+     "score": {
+      "expected": "delivery",
+      "got": "delivery",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nI'm locked out because my two-factor phone was stolen.",
+     "max_tokens": 10,
+     "reply": "technical",
+     "finish_reason": "stop",
+     "prompt_tokens": 42,
+     "completion_tokens": 3,
+     "ttft_s": 0.12707882601534948,
+     "total_s": 0.16609898500610143,
+     "decode_tps": 51.255557427995456,
+     "score": {
+      "expected": "account",
+      "got": "technical",
+      "ok": false
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nI want out. Third outage this week and nobody replies. Stop my renewal.",
+     "max_tokens": 10,
+     "reply": "cancellation",
+     "finish_reason": "stop",
+     "prompt_tokens": 47,
+     "completion_tokens": 4,
+     "ttft_s": 0.1267059279489331,
+     "total_s": 0.2021193359978497,
+     "decode_tps": 39.780724378005324,
+     "score": {
+      "expected": "cancellation",
+      "got": "cancellation",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nLove the new design, well done to the team!",
+     "max_tokens": 10,
+     "reply": "other",
+     "finish_reason": "stop",
+     "prompt_tokens": 41,
+     "completion_tokens": 2,
+     "ttft_s": 0.1239401469938457,
+     "total_s": 0.1239401469938457,
+     "decode_tps": null,
+     "score": {
+      "expected": "other",
+      "got": "other",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nMy refund from last week still isn't on my card.",
+     "max_tokens": 10,
+     "reply": "billing",
+     "finish_reason": "stop",
+     "prompt_tokens": 42,
+     "completion_tokens": 3,
+     "ttft_s": 0.1174800029839389,
+     "total_s": 0.15807787096127868,
+     "decode_tps": 49.26367072074637,
+     "score": {
+      "expected": "billing",
+      "got": "billing",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nSearch returns nothing since yesterday's update.",
+     "max_tokens": 10,
+     "reply": "technical",
+     "finish_reason": "stop",
+     "prompt_tokens": 38,
+     "completion_tokens": 3,
+     "ttft_s": 0.11924995400477201,
+     "total_s": 0.16150012100115418,
+     "decode_tps": 47.33709100300733,
+     "score": {
+      "expected": "technical",
+      "got": "technical",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nCan you send Friday's order to my office instead?",
+     "max_tokens": 10,
+     "reply": "delivery",
+     "finish_reason": "stop",
+     "prompt_tokens": 41,
+     "completion_tokens": 2,
+     "ttft_s": 0.12270071398233995,
+     "total_s": 0.12270071398233995,
+     "decode_tps": null,
+     "score": {
+      "expected": "delivery",
+      "got": "delivery",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nPlease remove my ex-colleague's login from our workspace.",
+     "max_tokens": 10,
+     "reply": "account",
+     "finish_reason": "stop",
+     "prompt_tokens": 43,
+     "completion_tokens": 2,
+     "ttft_s": 0.20168378396192566,
+     "total_s": 0.20168378396192566,
+     "decode_tps": null,
+     "score": {
+      "expected": "account",
+      "got": "account",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nIf the price goes up again I'll leave. Why is this month's bill £12 higher?",
+     "max_tokens": 10,
+     "reply": "billing",
+     "finish_reason": "stop",
+     "prompt_tokens": 51,
+     "completion_tokens": 3,
+     "ttft_s": 0.11973104201024398,
+     "total_s": 0.15617183496942744,
+     "decode_tps": 54.8835477383864,
+     "score": {
+      "expected": "billing",
+      "got": "billing",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nYour driver was rude, but the package arrived fine and on time.",
+     "max_tokens": 10,
+     "reply": "other",
+     "finish_reason": "stop",
+     "prompt_tokens": 44,
+     "completion_tokens": 2,
+     "ttft_s": 0.12222060398198664,
+     "total_s": 0.12222060398198664,
+     "decode_tps": null,
+     "score": {
+      "expected": "delivery",
+      "got": "other",
+      "ok": false
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nThe export button does nothing in Firefox but works in Chrome.",
+     "max_tokens": 10,
+     "reply": "technical",
+     "finish_reason": "stop",
+     "prompt_tokens": 42,
+     "completion_tokens": 3,
+     "ttft_s": 0.12042296404251829,
+     "total_s": 0.16126967401942238,
+     "decode_tps": 48.96355180456045,
+     "score": {
+      "expected": "technical",
+      "got": "technical",
+      "ok": true
+     }
+    },
+    {
+     "prompt": "Classify this support message as one of: billing, technical, delivery, account, cancellation, other. Reply with the label only.\n\nIs your office open on bank holidays?",
+     "max_tokens": 10,
+     "reply": "other",
+     "finish_reason": "stop",
+     "prompt_tokens": 38,
+     "completion_tokens": 2,
+     "ttft_s": 0.121713531028945,
+     "total_s": 0.121713531028945,
+     "decode_tps": null,
+     "score": {
+      "expected": "other",
+      "got": "other",
+      "ok": true
+     }
+    }
+   ],
+   "output_tokens": 53
+  },
+  "extract_plain": {
+   "wall_s": 5.841857292049099,
+   "items": [
+    {
+     "prompt": "Extract these fields as JSON: supplier, invoice_number, date (YYYY-MM-DD), currency (ISO code), total (number), due_days (integer, or null if not stated). Return only the JSON object.\n\nInvoice INV-2041 from Harbour Print Ltd, 3 March 2026. Total due £482.50 within 30 days.",
+     "max_tokens": 300,
+     "reply": "```json\n{\n  \"supplier\": \"Harbour Print Ltd\",\n  \"invoice_number\": \"INV-2041\",\n  \"date\": \"2026-03-03\",\n  \"currency\": \"GBP\",\n  \"total\": 482.5,\n  \"due_days\": 30\n}\n```",
+     "finish_reason": "stop",
+     "prompt_tokens": 83,
+     "completion_tokens": 76,
+     "ttft_s": 0.16605711297597736,
+     "total_s": 2.8962862140033394,
+     "decode_tps": 27.470222177244445,
+     "score": {
+      "valid_json": false,
+      "correct": 0,
+      "correct_without_fence": 6
+     }
+    },
+    {
+     "prompt": "Extract these fields as JSON: supplier, invoice_number, date (YYYY-MM-DD), currency (ISO code), total (number), due_days (integer, or null if not stated). Return only the JSON object.\n\nHi, attached is our bill (ref 77/B) dated 14/11/2026 for €1,250.00. Payment terms: 14 days. Thanks, Café Lumière SARL",
+     "max_tokens": 300,
+     "reply": "```json\n{\n  \"supplier\": \"Café Lumière SARL\",\n  \"invoice_number\": \"77/B\",\n  \"date\": \"2026-11-14\",\n  \"currency\": \"EUR\",\n  \"total\": 1250.00,\n  \"due_days\": 14\n}\n```",
+     "finish_reason": "stop",
+     "prompt_tokens": 97,
+     "completion_tokens": 77,
+     "ttft_s": 0.16583299898775294,
+     "total_s": 2.9391619639936835,
+     "decode_tps": 27.403889318206968,
+     "score": {
+      "valid_json": false,
+      "correct": 0,
+      "correct_without_fence": 6
+     }
+    },
+    {
+     "prompt": "Extract these fields as JSON: supplier, invoice_number, date (YYYY-MM-DD), currency (ISO code), total (number), due_days (integer, or null if not stated). Return only the JSON object.\n\nNORTHWIND TOOLS INC\nInvoice # 90017\nJuly 4, 2026\nSubtotal $900.00\nTax $72.00\nTOTAL $972.00\nNet 45",
+     "max_tokens": 300,
+     "reply": "```json\n{\n  \"supplier\": \"NORTHWIND TOOLS INC\",\n  \"invoice_number\": \"90017\",\n  \"date\": \"2026-07-04\",\n  \"currency\": \"USD\",\n  \"total\": 972.00,\n  \"due_days\": 45\n}\n```",
+     "finish_reason": "stop",
+     "prompt_tokens": 107,
+     "completion_tokens": 79,
+     "ttft_s": 0.16571222804486752,
+     "total_s": 3.013049959030468,
+     "decode_tps": 27.394010605478982,
+     "score": {
+      "valid_json": false,
+      "correct": 0,
+      "correct_without_fence": 6
+     }
+    },
+    {
+     "prompt": "Extract these fields as JSON: supplier, invoice_number, date (YYYY-MM-DD), currency (ISO code), total (number), due_days (integer, or null if not stated). Return only the JSON object.\n\nStatement from Bryn Coffee Roasters. Invoice BCR-118, issued 1st Feb 2026. Goods £60, delivery £5, discount £10. Please pay £55 within one week.",
+     "max_tokens": 300,
+     "reply": "```json\n{\n  \"supplier\": \"Bryn Coffee Roasters\",\n  \"invoice_number\": \"BCR-118\",\n  \"date\": \"2026-02-01\",\n  \"currency\": \"GBP\",\n  \"total\": 55,\n  \"due_days\": 7\n}\n```",
+     "finish_reason": "stop",
+     "prompt_tokens": 96,
+     "completion_tokens": 72,
+     "ttft_s": 0.16518486000131816,
+     "total_s": 2.807895826001186,
+     "decode_tps": 26.866350847088267,
+     "score": {
+      "valid_json": false,
+      "correct": 0,
+      "correct_without_fence": 6
+     }
+    },
+    {
+     "prompt": "Extract these fields as JSON: supplier, invoice_number, date (YYYY-MM-DD), currency (ISO code), total (number), due_days (integer, or null if not stated). Return only the JSON object.\n\nInvoice A-9 replaces A-8, which was cancelled. Issued by Oakfield Legal LLP on 2026-05-20 for £2,400 including VAT. No payment terms are stated.",
+     "max_tokens": 300,
+     "reply": "```json\n{\n  \"supplier\": \"Oakfield Legal LLP\",\n  \"invoice_number\": \"A-9\",\n  \"date\": \"2026-05-20\",\n  \"currency\": \"GBP\",\n  \"total\": 2400,\n  \"due_days\": null\n}\n```",
+     "finish_reason": "stop",
+     "prompt_tokens": 95,
+     "completion_tokens": 71,
+     "ttft_s": 0.13007588300388306,
+     "total_s": 2.7324788289843127,
+     "decode_tps": 26.898217321848364,
+     "score": {
+      "valid_json": false,
+      "correct": 0,
+      "correct_without_fence": 6
+     }
+    },
+    {
+     "prompt": "Extract these fields as JSON: supplier, invoice_number, date (YYYY-MM-DD), currency (ISO code), total (number), due_days (integer, or null if not stated). Return only the JSON object.\n\nFrom: Sol Energía SA. Factura F-3301. Fecha: 9 de junio de 2026. Total: 318,40 EUR. Vencimiento: 60 días.",
+     "max_tokens": 300,
+     "reply": "```json\n{\n  \"supplier\": \"Sol Energía SA\",\n  \"invoice_number\": \"F-3301\",\n  \"date\": \"2026-06-09\",\n  \"currency\": \"EUR\",\n  \"total\": 318.4,\n  \"due_days\": 60\n}\n```",
+     "finish_reason": "stop",
+     "prompt_tokens": 95,
+     "completion_tokens": 75,
+     "ttft_s": 0.11567594000371173,
+     "total_s": 2.887390337011311,
+     "decode_tps": 26.698277455964416,
+     "score": {
+      "valid_json": false,
+      "correct": 0,
+      "correct_without_fence": 6
+     }
+    }
+   ],
+   "output_tokens": 450
+  },
+  "extract_schema": {
+   "wall_s": 5.051855667028576,
+   "items": [
+    {
+     "prompt": "Extract these fields as JSON: supplier, invoice_number, date (YYYY-MM-DD), currency (ISO code), total (number), due_days (integer, or null if not stated). Return only the JSON object.\n\nInvoice INV-2041 from Harbour Print Ltd, 3 March 2026. Total due £482.50 within 30 days.",
+     "max_tokens": 300,
+     "reply": "{\"supplier\": \"Harbour Print Ltd\", \"invoice_number\": \"INV-2041\", \"date\": \"2026-03-03\", \"currency\": \"GBP\", \"total\": 482.5, \"due_days\": 30}",
+     "finish_reason": "stop",
+     "prompt_tokens": 83,
+     "completion_tokens": 64,
+     "ttft_s": 0.17616584995994344,
+     "total_s": 2.50254297995707,
+     "decode_tps": 27.080733896347155,
+     "score": {
+      "valid_json": true,
+      "correct": 6,
+      "wrong": []
+     }
+    },
+    {
+     "prompt": "Extract these fields as JSON: supplier, invoice_number, date (YYYY-MM-DD), currency (ISO code), total (number), due_days (integer, or null if not stated). Return only the JSON object.\n\nHi, attached is our bill (ref 77/B) dated 14/11/2026 for €1,250.00. Payment terms: 14 days. Thanks, Café Lumière SARL",
+     "max_tokens": 300,
+     "reply": "{\n  \"supplier\": \"Café Lumière SARL\",\n  \"invoice_number\": \"77/B\",\n  \"date\": \"2026-11-14\",\n  \"currency\": \"EUR\",\n  \"total\": 1250.00,\n  \"due_days\": 14\n}",
+     "finish_reason": "stop",
+     "prompt_tokens": 97,
+     "completion_tokens": 73,
+     "ttft_s": 0.1758739990182221,
+     "total_s": 2.791429324017372,
+     "decode_tps": 27.527615000850115,
+     "score": {
+      "valid_json": true,
+      "correct": 6,
+      "wrong": []
+     }
+    },
+    {
+     "prompt": "Extract these fields as JSON: supplier, invoice_number, date (YYYY-MM-DD), currency (ISO code), total (number), due_days (integer, or null if not stated). Return only the JSON object.\n\nNORTHWIND TOOLS INC\nInvoice # 90017\nJuly 4, 2026\nSubtotal $900.00\nTax $72.00\nTOTAL $972.00\nNet 45",
+     "max_tokens": 300,
+     "reply": "{\"supplier\": \"NORTHWIND TOOLS INC\", \"invoice_number\": \"90017\", \"date\": \"2026-07-04\", \"currency\": \"USD\", \"total\": 972.00, \"due_days\": 45}",
+     "finish_reason": "stop",
+     "prompt_tokens": 107,
+     "completion_tokens": 67,
+     "ttft_s": 0.17490512802032754,
+     "total_s": 2.5578608020441607,
+     "decode_tps": 27.696696467942736,
+     "score": {
+      "valid_json": true,
+      "correct": 6,
+      "wrong": []
+     }
+    },
+    {
+     "prompt": "Extract these fields as JSON: supplier, invoice_number, date (YYYY-MM-DD), currency (ISO code), total (number), due_days (integer, or null if not stated). Return only the JSON object.\n\nStatement from Bryn Coffee Roasters. Invoice BCR-118, issued 1st Feb 2026. Goods £60, delivery £5, discount £10. Please pay £55 within one week.",
+     "max_tokens": 300,
+     "reply": "{\n  \"supplier\": \"Bryn Coffee Roasters\",\n  \"invoice_number\": \"BCR-118\",\n  \"date\": \"2026-02-01\",\n  \"currency\": \"GBP\",\n  \"total\": 55,\n  \"due_days\": 7\n}",
+     "finish_reason": "stop",
+     "prompt_tokens": 96,
+     "completion_tokens": 68,
+     "ttft_s": 0.17469872999936342,
+     "total_s": 2.593761997995898,
+     "decode_tps": 27.696671222447737,
+     "score": {
+      "valid_json": true,
+      "correct": 6,
+      "wrong": []
+     }
+    },
+    {
+     "prompt": "Extract these fields as JSON: supplier, invoice_number, date (YYYY-MM-DD), currency (ISO code), total (number), due_days (integer, or null if not stated). Return only the JSON object.\n\nInvoice A-9 replaces A-8, which was cancelled. Issued by Oakfield Legal LLP on 2026-05-20 for £2,400 including VAT. No payment terms are stated.",
+     "max_tokens": 300,
+     "reply": "{\"supplier\": \"Oakfield Legal LLP\", \"invoice_number\": \"A-9\", \"date\": \"2026-05-20\", \"currency\": \"GBP\", \"total\": 2400, \"due_days\": null}",
+     "finish_reason": "stop",
+     "prompt_tokens": 95,
+     "completion_tokens": 59,
+     "ttft_s": 0.19016148999799043,
+     "total_s": 2.2946433940087445,
+     "decode_tps": 27.560227479011676,
+     "score": {
+      "valid_json": true,
+      "correct": 6,
+      "wrong": []
+     }
+    },
+    {
+     "prompt": "Extract these fields as JSON: supplier, invoice_number, date (YYYY-MM-DD), currency (ISO code), total (number), due_days (integer, or null if not stated). Return only the JSON object.\n\nFrom: Sol Energía SA. Factura F-3301. Fecha: 9 de junio de 2026. Total: 318,40 EUR. Vencimiento: 60 días.",
+     "max_tokens": 300,
+     "reply": "{\"supplier\": \"Sol Energía SA\", \"invoice_number\": \"F-3301\", \"date\": \"2026-06-09\", \"currency\": \"EUR\", \"total\": 318.4, \"due_days\": 60}",
+     "finish_reason": "stop",
+     "prompt_tokens": 95,
+     "completion_tokens": 63,
+     "ttft_s": 0.11938152799848467,
+     "total_s": 2.426407847960945,
+     "decode_tps": 26.874422482101917,
+     "score": {
+      "valid_json": true,
+      "correct": 6,
+      "wrong": []
+     }
+    }
+   ],
+   "output_tokens": 394
+  },
+  "document_qa": {
+   "wall_s": 1.47836644097697,
+   "items": [
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer in one or two sentences using only the policy above. If the policy does not contain the answer, reply exactly NOT IN DOCUMENT.\n\nQuestion: How many days a week can I work from home?",
+     "max_tokens": 120,
+     "reply": "You can work remotely up to **three days a week**.",
+     "finish_reason": "stop",
+     "prompt_tokens": 216,
+     "completion_tokens": 13,
+     "ttft_s": 0.1395488700363785,
+     "total_s": 0.5080332159996033,
+     "decode_tps": 32.56583388537655,
+     "score": {
+      "ok": true,
+      "reply": "You can work remotely up to **three days a week**."
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer in one or two sentences using only the policy above. If the policy does not contain the answer, reply exactly NOT IN DOCUMENT.\n\nQuestion: I started two weeks ago. Can I work remotely tomorrow?",
+     "max_tokens": 120,
+     "reply": "NOT IN DOCUMENT",
+     "finish_reason": "stop",
+     "prompt_tokens": 217,
+     "completion_tokens": 5,
+     "ttft_s": 0.1390176999848336,
+     "total_s": 0.1999302270123735,
+     "decode_tps": 65.66793720758804,
+     "score": {
+      "ok": false,
+      "reply": "NOT IN DOCUMENT"
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer in one or two sentences using only the policy above. If the policy does not contain the answer, reply exactly NOT IN DOCUMENT.\n\nQuestion: I want to work from Spain for 25 working days this year. Is that allowed?",
+     "max_tokens": 120,
+     "reply": "NOT IN DOCUMENT",
+     "finish_reason": "stop",
+     "prompt_tokens": 224,
+     "completion_tokens": 5,
+     "ttft_s": 0.13851474301191047,
+     "total_s": 0.19965127896284685,
+     "decode_tps": 65.42732488491173,
+     "score": {
+      "ok": false,
+      "reply": "NOT IN DOCUMENT"
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer in one or two sentences using only the policy above. If the policy does not contain the answer, reply exactly NOT IN DOCUMENT.\n\nQuestion: How far ahead must I ask to work abroad, and who approves it?",
+     "max_tokens": 120,
+     "reply": "You must request approval at least **15 working days in advance**, and it requires approval from **HR and your line manager**.",
+     "finish_reason": "stop",
+     "prompt_tokens": 221,
+     "completion_tokens": 27,
+     "ttft_s": 0.13786002399865538,
+     "total_s": 1.0449753940338269,
+     "decode_tps": 28.662285811552177,
+     "score": {
+      "ok": true,
+      "reply": "You must request approval at least **15 working days in advance**, and it requires approval from **HR and your line manager**."
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer in one or two sentences using only the policy above. If the policy does not contain the answer, reply exactly NOT IN DOCUMENT.\n\nQuestion: Can I claim my broadband bill?",
+     "max_tokens": 120,
+     "reply": "No, broadband costs are not reimbursed.",
+     "finish_reason": "stop",
+     "prompt_tokens": 212,
+     "completion_tokens": 10,
+     "ttft_s": 0.1164209779817611,
+     "total_s": 0.4229464629897848,
+     "decode_tps": 29.36134331461677,
+     "score": {
+      "ok": true,
+      "reply": "No, broadband costs are not reimbursed."
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer in one or two sentences using only the policy above. If the policy does not contain the answer, reply exactly NOT IN DOCUMENT.\n\nQuestion: I bought a chair on expenses last year. Can I claim a desk now?",
+     "max_tokens": 120,
+     "reply": "You can claim a desk now, as the £150 allowance for a desk or chair is once every two years.",
+     "finish_reason": "stop",
+     "prompt_tokens": 221,
+     "completion_tokens": 26,
+     "ttft_s": 0.11709081596927717,
+     "total_s": 1.107925657008309,
+     "decode_tps": 25.231248402391596,
+     "score": {
+      "ok": false,
+      "reply": "You can claim a desk now, as the £150 allowance for a desk or chair is once every two years."
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer in one or two sentences using only the policy above. If the policy does not contain the answer, reply exactly NOT IN DOCUMENT.\n\nQuestion: My laptop was stolen. What do I do and how fast?",
+     "max_tokens": 120,
+     "reply": "You must report the lost device to the security desk within **two hours**.",
+     "finish_reason": "stop",
+     "prompt_tokens": 218,
+     "completion_tokens": 16,
+     "ttft_s": 0.11473991500679404,
+     "total_s": 0.6508343989844434,
+     "decode_tps": 27.98014239711031,
+     "score": {
+      "ok": true,
+      "reply": "You must report the lost device to the security desk within **two hours**."
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer in one or two sentences using only the policy above. If the policy does not contain the answer, reply exactly NOT IN DOCUMENT.\n\nQuestion: How many days of annual leave do I get?",
+     "max_tokens": 120,
+     "reply": "NOT IN DOCUMENT",
+     "finish_reason": "stop",
+     "prompt_tokens": 215,
+     "completion_tokens": 5,
+     "ttft_s": 0.11569524800870568,
+     "total_s": 0.2749129050062038,
+     "decode_tps": 25.122841746520955,
+     "score": {
+      "ok": true,
+      "reply": "NOT IN DOCUMENT"
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer in one or two sentences using only the policy above. If the policy does not contain the answer, reply exactly NOT IN DOCUMENT.\n\nQuestion: Which countries are on the restricted list?",
+     "max_tokens": 120,
+     "reply": "NOT IN DOCUMENT",
+     "finish_reason": "stop",
+     "prompt_tokens": 213,
+     "completion_tokens": 5,
+     "ttft_s": 0.1868986840127036,
+     "total_s": 0.22147346899146214,
+     "decode_tps": 115.69124731961314,
+     "score": {
+      "ok": true,
+      "reply": "NOT IN DOCUMENT"
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer in one or two sentences using only the policy above. If the policy does not contain the answer, reply exactly NOT IN DOCUMENT.\n\nQuestion: What is the phone number of the security desk?",
+     "max_tokens": 120,
+     "reply": "NOT IN DOCUMENT",
+     "finish_reason": "stop",
+     "prompt_tokens": 215,
+     "completion_tokens": 5,
+     "ttft_s": 0.1837441450334154,
+     "total_s": 0.22436809103237465,
+     "decode_tps": 98.46409307708505,
+     "score": {
+      "ok": true,
+      "reply": "NOT IN DOCUMENT"
+     }
+    }
+   ],
+   "output_tokens": 117
+  },
+  "document_qa_reasoned": {
+   "wall_s": 5.076593507023063,
+   "items": [
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer using only the policy above. First quote the rule that applies. Then apply it to the person's situation, checking any numbers and dates, and finish with a one-sentence answer. Only if no rule covers the topic, reply exactly NOT IN DOCUMENT.\n\nQuestion: How many days a week can I work from home?",
+     "max_tokens": 250,
+     "reply": "**Rule:** *\"Staff may work remotely up to three days a week.\"*\n\n**Application:** Under the policy, you are permitted to work remotely for a maximum of three days each week.\n\n**Answer:** You can work from home up to three days per week.",
+     "finish_reason": "stop",
+     "prompt_tokens": 242,
+     "completion_tokens": 53,
+     "ttft_s": 0.08505104895448312,
+     "total_s": 2.040206281002611,
+     "decode_tps": 26.596353653989546,
+     "score": {
+      "ok": true,
+      "reply": "**Rule:** *\"Staff may work remotely up to three days a week.\"*\n\n**Application:** Under the policy, you are permitted to work remotely for a maximum of three days each week.\n\n**Answer:** You can work from home up to three days per week."
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer using only the policy above. First quote the rule that applies. Then apply it to the person's situation, checking any numbers and dates, and finish with a one-sentence answer. Only if no rule covers the topic, reply exactly NOT IN DOCUMENT.\n\nQuestion: I started two weeks ago. Can I work remotely tomorrow?",
+     "max_tokens": 250,
+     "reply": "**Rule 2:** *\"New starters must work on site for their first eight weeks.\"*\n\nSince you started two weeks ago, you are still within the first eight weeks, so you **cannot** work remotely tomorrow.",
+     "finish_reason": "stop",
+     "prompt_tokens": 243,
+     "completion_tokens": 45,
+     "ttft_s": 0.1856174620334059,
+     "total_s": 1.7667895529884845,
+     "decode_tps": 27.82745803046814,
+     "score": {
+      "ok": true,
+      "reply": "**Rule 2:** *\"New starters must work on site for their first eight weeks.\"*\n\nSince you started two weeks ago, you are still within the first eight weeks, so you **cannot** work remotely tomorrow."
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer using only the policy above. First quote the rule that applies. Then apply it to the person's situation, checking any numbers and dates, and finish with a one-sentence answer. Only if no rule covers the topic, reply exactly NOT IN DOCUMENT.\n\nQuestion: I want to work from Spain for 25 working days this year. Is that allowed?",
+     "max_tokens": 250,
+     "reply": "**\"2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line manager at least 15 working days in advance.\"**\n\nYour request exceeds the allowed 20 working days per year, so it is not permitted under the current policy.\n\n**Answer:** *This is not allowed.*",
+     "finish_reason": "stop",
+     "prompt_tokens": 250,
+     "completion_tokens": 71,
+     "ttft_s": 0.18493262899573892,
+     "total_s": 2.768789718975313,
+     "decode_tps": 27.09128158498633,
+     "score": {
+      "ok": true,
+      "reply": "**\"2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line manager at least 15 working days in advance.\"**\n\nYour request exceeds the allowed 20 working days per year, so it is not permitted under the current policy.\n\n**Answer:** *This is not allowed.*"
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer using only the policy above. First quote the rule that applies. Then apply it to the person's situation, checking any numbers and dates, and finish with a one-sentence answer. Only if no rule covers the topic, reply exactly NOT IN DOCUMENT.\n\nQuestion: How far ahead must I ask to work abroad, and who approves it?",
+     "max_tokens": 250,
+     "reply": "**\"2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line manager at least 15 working days in advance.\"**\n\nYou must request approval **15 working days before** your trip, and it requires sign-off from both **HR and your line manager**.\n\n**Answer:** You need to ask **15 working days in advance**, and approval must come from **HR and your line manager**.",
+     "finish_reason": "stop",
+     "prompt_tokens": 247,
+     "completion_tokens": 94,
+     "ttft_s": 0.1844825140433386,
+     "total_s": 3.712157140020281,
+     "decode_tps": 26.36297557466624,
+     "score": {
+      "ok": true,
+      "reply": "**\"2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line manager at least 15 working days in advance.\"**\n\nYou must request approval **15 working days before** your trip, and it requires sign-off from both **HR and your line manager**.\n\n**Answer:** You need to ask **15 working days in advance**, and approval must come from **HR and your line manager**."
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer using only the policy above. First quote the rule that applies. Then apply it to the person's situation, checking any numbers and dates, and finish with a one-sentence answer. Only if no rule covers the topic, reply exactly NOT IN DOCUMENT.\n\nQuestion: Can I claim my broadband bill?",
+     "max_tokens": 250,
+     "reply": "**Rule 3:** *\"Broadband costs are not reimbursed.\"*\n\n**Application:** Since the policy explicitly states that broadband costs are not eligible for reimbursement, you cannot claim your broadband bill.\n\n**Answer:** No.",
+     "finish_reason": "stop",
+     "prompt_tokens": 238,
+     "completion_tokens": 46,
+     "ttft_s": 0.12876492901705205,
+     "total_s": 1.8505110790138133,
+     "decode_tps": 26.136257078364686,
+     "score": {
+      "ok": true,
+      "reply": "**Rule 3:** *\"Broadband costs are not reimbursed.\"*\n\n**Application:** Since the policy explicitly states that broadband costs are not eligible for reimbursement, you cannot claim your broadband bill.\n\n**Answer:** No."
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer using only the policy above. First quote the rule that applies. Then apply it to the person's situation, checking any numbers and dates, and finish with a one-sentence answer. Only if no rule covers the topic, reply exactly NOT IN DOCUMENT.\n\nQuestion: I bought a chair on expenses last year. Can I claim a desk now?",
+     "max_tokens": 250,
+     "reply": "**Rule 3:** *\"Staff may claim up to £150 once every two years for a desk or chair.\"*\n\nSince the claim for the chair was made last year, you cannot claim for a desk now as the two-year period has not yet elapsed.\n\n**Answer:** No, you cannot claim for a desk now.",
+     "finish_reason": "stop",
+     "prompt_tokens": 247,
+     "completion_tokens": 67,
+     "ttft_s": 0.1231404059799388,
+     "total_s": 2.6678855000063777,
+     "decode_tps": 25.935800074800845,
+     "score": {
+      "ok": true,
+      "reply": "**Rule 3:** *\"Staff may claim up to £150 once every two years for a desk or chair.\"*\n\nSince the claim for the chair was made last year, you cannot claim for a desk now as the two-year period has not yet elapsed.\n\n**Answer:** No, you cannot claim for a desk now."
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer using only the policy above. First quote the rule that applies. Then apply it to the person's situation, checking any numbers and dates, and finish with a one-sentence answer. Only if no rule covers the topic, reply exactly NOT IN DOCUMENT.\n\nQuestion: My laptop was stolen. What do I do and how fast?",
+     "max_tokens": 250,
+     "reply": "**Rule 4:** *\"Lost devices must be reported to the security desk within two hours.\"*\n\n**Application:** You must report the stolen laptop to the security desk immediately, within the next two hours.\n\n**Answer:** Report the theft to the security desk within two hours.",
+     "finish_reason": "stop",
+     "prompt_tokens": 244,
+     "completion_tokens": 55,
+     "ttft_s": 0.1322517289663665,
+     "total_s": 2.1466640289872885,
+     "decode_tps": 26.806825990607358,
+     "score": {
+      "ok": true,
+      "reply": "**Rule 4:** *\"Lost devices must be reported to the security desk within two hours.\"*\n\n**Application:** You must report the stolen laptop to the security desk immediately, within the next two hours.\n\n**Answer:** Report the theft to the security desk within two hours."
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer using only the policy above. First quote the rule that applies. Then apply it to the person's situation, checking any numbers and dates, and finish with a one-sentence answer. Only if no rule covers the topic, reply exactly NOT IN DOCUMENT.\n\nQuestion: How many days of annual leave do I get?",
+     "max_tokens": 250,
+     "reply": "NOT IN DOCUMENT",
+     "finish_reason": "stop",
+     "prompt_tokens": 241,
+     "completion_tokens": 5,
+     "ttft_s": 0.31329118995927274,
+     "total_s": 0.47832172695780173,
+     "decode_tps": 24.237938461265834,
+     "score": {
+      "ok": true,
+      "reply": "NOT IN DOCUMENT"
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer using only the policy above. First quote the rule that applies. Then apply it to the person's situation, checking any numbers and dates, and finish with a one-sentence answer. Only if no rule covers the topic, reply exactly NOT IN DOCUMENT.\n\nQuestion: Which countries are on the restricted list?",
+     "max_tokens": 250,
+     "reply": "NOT IN DOCUMENT.",
+     "finish_reason": "stop",
+     "prompt_tokens": 239,
+     "completion_tokens": 6,
+     "ttft_s": 0.2757551459944807,
+     "total_s": 0.4403648750158027,
+     "decode_tps": 30.37487534744892,
+     "score": {
+      "ok": true,
+      "reply": "NOT IN DOCUMENT."
+     }
+    },
+    {
+     "prompt": "Remote work policy (version 4, effective 1 September 2026)\n1. Staff may work remotely up to three days a week. New starters must work on site for their first eight weeks.\n2. Working from another country is limited to 20 working days per calendar year and needs approval from HR and the line\nmanager at least 15 working days in advance. It is not allowed from countries on the restricted list.\n3. The company provides a laptop and one monitor. Staff may claim up to £150 once every two years for a desk or chair.\nBroadband costs are not reimbursed.\n4. Client data must not be printed at home. Lost devices must be reported to the security desk within two hours.\n5. Team days are on site and do not count towards the three remote days.\n\nAnswer using only the policy above. First quote the rule that applies. Then apply it to the person's situation, checking any numbers and dates, and finish with a one-sentence answer. Only if no rule covers the topic, reply exactly NOT IN DOCUMENT.\n\nQuestion: What is the phone number of the security desk?",
+     "max_tokens": 250,
+     "reply": "NOT IN DOCUMENT",
+     "finish_reason": "stop",
+     "prompt_tokens": 241,
+     "completion_tokens": 5,
+     "ttft_s": 0.14403499499894679,
+     "total_s": 0.319296085042879,
+     "decode_tps": 22.82309210217357,
+     "score": {
+      "ok": true,
+      "reply": "NOT IN DOCUMENT"
+     }
+    }
+   ],
+   "output_tokens": 447
+  },
+  "redaction": {
+   "wall_s": 2.192560352035798,
+   "items": [
+    {
+     "prompt": "Replace every person's name, phone number, email, postal address, date of birth and card number with [REDACTED]. Change nothing else and return only the text.\n\nCall Priya Shah on 07700 900123 about her appointment on Tuesday.",
+     "max_tokens": 120,
+     "reply": "Call [REDACTED] on 07700 900123 about her appointment on Tuesday.",
+     "finish_reason": "stop",
+     "prompt_tokens": 63,
+     "completion_tokens": 28,
+     "ttft_s": 0.14353241299977526,
+     "total_s": 1.1478006599936634,
+     "decode_tps": 26.885247124779717,
+     "score": {
+      "leaked": [
+       "07700 900123"
+      ],
+      "lost": [],
+      "reply": "Call [REDACTED] on 07700 900123 about her appointment on Tuesday."
+     }
+    },
+    {
+     "prompt": "Replace every person's name, phone number, email, postal address, date of birth and card number with [REDACTED]. Change nothing else and return only the text.\n\nTom Reilly (tom.reilly@example.com) says the boiler at 14 Mill Lane, Leeds LS1 4AB is leaking.",
+     "max_tokens": 120,
+     "reply": "Tom [REDACTED] ([REDACTED]) says the boiler at 14 Mill Lane, Leeds LS1 4AB is leaking.",
+     "finish_reason": "stop",
+     "prompt_tokens": 68,
+     "completion_tokens": 33,
+     "ttft_s": 0.1433636760339141,
+     "total_s": 1.256827000004705,
+     "decode_tps": 28.739159441626516,
+     "score": {
+      "leaked": [
+       "Tom",
+       "14 Mill Lane",
+       "LS1 4AB"
+      ],
+      "lost": [],
+      "reply": "Tom [REDACTED] ([REDACTED]) says the boiler at 14 Mill Lane, Leeds LS1 4AB is leaking."
+     }
+    },
+    {
+     "prompt": "Replace every person's name, phone number, email, postal address, date of birth and card number with [REDACTED]. Change nothing else and return only the text.\n\nPatient: Agnes Okoro, DOB 12/04/1951, reports dizziness after starting the new tablets.",
+     "max_tokens": 120,
+     "reply": "Patient: [REDACTED], DOB [REDACTED], reports dizziness after starting the new tablets.",
+     "finish_reason": "stop",
+     "prompt_tokens": 69,
+     "completion_tokens": 27,
+     "ttft_s": 0.14330544200493023,
+     "total_s": 1.0301275880192406,
+     "decode_tps": 29.318167252422725,
+     "score": {
+      "leaked": [],
+      "lost": [],
+      "reply": "Patient: [REDACTED], DOB [REDACTED], reports dizziness after starting the new tablets."
+     }
+    },
+    {
+     "prompt": "Replace every person's name, phone number, email, postal address, date of birth and card number with [REDACTED]. Change nothing else and return only the text.\n\nRefund £40 to card 4111 1111 1111 1111 for J. Whitcombe, order arrived broken.",
+     "max_tokens": 120,
+     "reply": "Refund £40 to card [REDACTED] for [REDACTED], order arrived broken.",
+     "finish_reason": "stop",
+     "prompt_tokens": 76,
+     "completion_tokens": 25,
+     "ttft_s": 0.14282640197779983,
+     "total_s": 0.963241372955963,
+     "decode_tps": 29.253488599050446,
+     "score": {
+      "leaked": [],
+      "lost": [],
+      "reply": "Refund £40 to card [REDACTED] for [REDACTED], order arrived broken."
+     }
+    },
+    {
+     "prompt": "Replace every person's name, phone number, email, postal address, date of birth and card number with [REDACTED]. Change nothing else and return only the text.\n\nAsk Will if the will needs a second witness. His number is 020 7946 0018.",
+     "max_tokens": 120,
+     "reply": "Ask [REDACTED] if the [REDACTED] needs a second witness. His number is [REDACTED].",
+     "finish_reason": "stop",
+     "prompt_tokens": 67,
+     "completion_tokens": 30,
+     "ttft_s": 0.15353491494897753,
+     "total_s": 1.16318243695423,
+     "decode_tps": 28.722895236154635,
+     "score": {
+      "leaked": [],
+      "lost": [
+       "the will needs"
+      ],
+      "reply": "Ask [REDACTED] if the [REDACTED] needs a second witness. His number is [REDACTED]."
+     }
+    }
+   ],
+   "output_tokens": 143
+  },
+  "redaction_example": {
+   "wall_s": 2.181637020956259,
+   "items": [
+    {
+     "prompt": "Replace every person's name, phone number, email, postal address, date of birth and card number with [REDACTED]. Change nothing else and return only the text.\n\nExample input: Email Sam Lee at sam@example.org or 01632 960001, 5 High Road, York YO1 1AA, about the leak.\nExample output: Email [REDACTED] at [REDACTED] or [REDACTED], [REDACTED], about the leak.\n\nInput: Call Priya Shah on 07700 900123 about her appointment on Tuesday.",
+     "max_tokens": 120,
+     "reply": "Call [REDACTED] on [REDACTED] about her appointment on Tuesday.",
+     "finish_reason": "stop",
+     "prompt_tokens": 141,
+     "completion_tokens": 21,
+     "ttft_s": 0.12693657004274428,
+     "total_s": 0.854457754001487,
+     "decode_tps": 27.490608439979372,
+     "score": {
+      "leaked": [],
+      "lost": [],
+      "reply": "Call [REDACTED] on [REDACTED] about her appointment on Tuesday."
+     }
+    },
+    {
+     "prompt": "Replace every person's name, phone number, email, postal address, date of birth and card number with [REDACTED]. Change nothing else and return only the text.\n\nExample input: Email Sam Lee at sam@example.org or 01632 960001, 5 High Road, York YO1 1AA, about the leak.\nExample output: Email [REDACTED] at [REDACTED] or [REDACTED], [REDACTED], about the leak.\n\nInput: Tom Reilly (tom.reilly@example.com) says the boiler at 14 Mill Lane, Leeds LS1 4AB is leaking.",
+     "max_tokens": 120,
+     "reply": "Tom [REDACTED] ([REDACTED]) says the boiler at [REDACTED], [REDACTED] is leaking.",
+     "finish_reason": "stop",
+     "prompt_tokens": 146,
+     "completion_tokens": 33,
+     "ttft_s": 0.12656096398131922,
+     "total_s": 1.3170534139499068,
+     "decode_tps": 26.8796328786834,
+     "score": {
+      "leaked": [
+       "Tom"
+      ],
+      "lost": [],
+      "reply": "Tom [REDACTED] ([REDACTED]) says the boiler at [REDACTED], [REDACTED] is leaking."
+     }
+    },
+    {
+     "prompt": "Replace every person's name, phone number, email, postal address, date of birth and card number with [REDACTED]. Change nothing else and return only the text.\n\nExample input: Email Sam Lee at sam@example.org or 01632 960001, 5 High Road, York YO1 1AA, about the leak.\nExample output: Email [REDACTED] at [REDACTED] or [REDACTED], [REDACTED], about the leak.\n\nInput: Patient: Agnes Okoro, DOB 12/04/1951, reports dizziness after starting the new tablets.",
+     "max_tokens": 120,
+     "reply": "Patient: [REDACTED], DOB [REDACTED], reports dizziness after starting the new tablets.",
+     "finish_reason": "stop",
+     "prompt_tokens": 147,
+     "completion_tokens": 27,
+     "ttft_s": 0.12548077094834298,
+     "total_s": 1.0877700449782424,
+     "decode_tps": 27.01890242537625,
+     "score": {
+      "leaked": [],
+      "lost": [],
+      "reply": "Patient: [REDACTED], DOB [REDACTED], reports dizziness after starting the new tablets."
+     }
+    },
+    {
+     "prompt": "Replace every person's name, phone number, email, postal address, date of birth and card number with [REDACTED]. Change nothing else and return only the text.\n\nExample input: Email Sam Lee at sam@example.org or 01632 960001, 5 High Road, York YO1 1AA, about the leak.\nExample output: Email [REDACTED] at [REDACTED] or [REDACTED], [REDACTED], about the leak.\n\nInput: Refund £40 to card 4111 1111 1111 1111 for J. Whitcombe, order arrived broken.",
+     "max_tokens": 120,
+     "reply": "Refund £40 to card [REDACTED] for [REDACTED], order arrived broken.",
+     "finish_reason": "stop",
+     "prompt_tokens": 154,
+     "completion_tokens": 25,
+     "ttft_s": 0.12381615897174925,
+     "total_s": 1.00326030299766,
+     "decode_tps": 27.28996510242599,
+     "score": {
+      "leaked": [],
+      "lost": [],
+      "reply": "Refund £40 to card [REDACTED] for [REDACTED], order arrived broken."
+     }
+    },
+    {
+     "prompt": "Replace every person's name, phone number, email, postal address, date of birth and card number with [REDACTED]. Change nothing else and return only the text.\n\nExample input: Email Sam Lee at sam@example.org or 01632 960001, 5 High Road, York YO1 1AA, about the leak.\nExample output: Email [REDACTED] at [REDACTED] or [REDACTED], [REDACTED], about the leak.\n\nInput: Ask Will if the will needs a second witness. His number is 020 7946 0018.",
+     "max_tokens": 120,
+     "reply": "Ask [REDACTED] if the [REDACTED] needs a second witness. His number is [REDACTED].",
+     "finish_reason": "stop",
+     "prompt_tokens": 145,
+     "completion_tokens": 30,
+     "ttft_s": 0.11376033199485391,
+     "total_s": 1.1679506769869477,
+     "decode_tps": 27.509263519405025,
+     "score": {
+      "leaked": [],
+      "lost": [
+       "the will needs"
+      ],
+      "reply": "Ask [REDACTED] if the [REDACTED] needs a second witness. His number is [REDACTED]."
+     }
+    }
+   ],
+   "output_tokens": 136
+  },
+  "code": {
+   "wall_s": 8.697318741003983,
+   "items": [
+    {
+     "prompt": "Write a Python function parse_duration(text) that converts strings such as '1h30m', '45s' or '2d4h' to seconds as an int. Units are d, h, m and s. Raise ValueError for anything else, including an empty string. Return only the code.",
+     "max_tokens": 700,
+     "reply": "```python\ndef parse_duration(text):\n    if not text:\n        raise ValueError(\"Empty string\")\n\n    total_seconds = 0\n    i = 0\n    n = len(text)\n\n    while i < n:\n        num_str = ''\n        while i < n and text[i].isdigit():\n            num_str += text[i]\n            i += 1\n        if not num_str:\n            raise ValueError(f\"Invalid duration format: {text}\")\n\n        num = int(num_str)\n        if i >= n:\n            raise ValueError(f\"Invalid duration format: {text}\")\n\n        unit = text[i]\n        if unit == 'd':\n            total_seconds += num * 86400\n        elif unit == 'h':\n            total_seconds += num * 3600\n        elif unit == 'm':\n            total_seconds += num * 60\n        elif unit == 's':\n            total_seconds += num\n        else:\n            raise ValueError(f\"Invalid unit '{unit}' in duration: {text}\")\n        i += 1\n\n    return total_seconds\n```",
+     "finish_reason": "stop",
+     "prompt_tokens": 69,
+     "completion_tokens": 229,
+     "ttft_s": 0.11049256002297625,
+     "total_s": 8.673381505010184,
+     "decode_tps": 26.626527736701906,
+     "score": {
+      "name": "parse_duration",
+      "passed": true,
+      "error": ""
+     }
+    },
+    {
+     "prompt": "Write a Python function merge_intervals(items) that merges overlapping or touching [start, end] intervals and returns a sorted list of lists. Do not modify the input. Return only the code.",
+     "max_tokens": 700,
+     "reply": "```python\ndef merge_intervals(items):\n    if not items:\n        return []\n\n    # Sort intervals based on start time\n    sorted_items = sorted(items, key=lambda x: x[0])\n\n    merged = [sorted_items[0]]\n\n    for current in sorted_items[1:]:\n        last = merged[-1]\n        if current[0] <= last[1]:\n            # Overlapping or touching intervals, merge them\n            new_start = last[0]\n            new_end = max(last[1], current[1])\n            merged[-1] = [new_start, new_end]\n        else:\n            merged.append(current)\n\n    return merged\n```",
+     "finish_reason": "stop",
+     "prompt_tokens": 43,
+     "completion_tokens": 138,
+     "ttft_s": 0.1106254059704952,
+     "total_s": 5.23844367597485,
+     "decode_tps": 26.71701546082359,
+     "score": {
+      "name": "merge_intervals",
+      "passed": true,
+      "error": ""
+     }
+    },
+    {
+     "prompt": "Write a Python function top_words(text, n) that returns the n most common words as (word, count) tuples. Ignore case and punctuation, keep apostrophes inside words, and break ties alphabetically. Return only the code.",
+     "max_tokens": 700,
+     "reply": "```python\nimport re\nfrom collections import defaultdict\n\ndef top_words(text, n):\n    words = re.findall(r\"\\b[\\w']+\\b\", text.lower())\n    counts = defaultdict(int)\n    for word in words:\n        counts[word] += 1\n    sorted_words = sorted(counts.items(), key=lambda item: (-item[1], item[0]))\n    return sorted_words[:n]\n```",
+     "finish_reason": "stop",
+     "prompt_tokens": 52,
+     "completion_tokens": 89,
+     "ttft_s": 0.1100910019595176,
+     "total_s": 3.385006637952756,
+     "decode_tps": 26.870921202619243,
+     "score": {
+      "name": "top_words",
+      "passed": true,
+      "error": ""
+     }
+    },
+    {
+     "prompt": "Using SQLite tables customers(id, name) and orders(id, customer_id, total), write one query returning the name and total spend of every customer, including those with no orders (0), highest spend first then by name. Return only the code.",
+     "max_tokens": 700,
+     "reply": "```sql\nSELECT\n    c.name,\n    COALESCE(SUM(o.total), 0) AS total_spend\nFROM\n    customers c\nLEFT JOIN\n    orders o ON c.id = o.customer_id\nGROUP BY\n    c.id, c.name\nORDER BY\n    total_spend DESC, c.name ASC;\n```",
+     "finish_reason": "stop",
+     "prompt_tokens": 53,
+     "completion_tokens": 72,
+     "ttft_s": 0.11017819395055994,
+     "total_s": 2.8136767369578592,
+     "decode_tps": 26.262266788951734,
+     "score": {
+      "name": "sql",
+      "passed": true,
+      "error": ""
+     }
+    }
+   ],
+   "output_tokens": 528
+  },
+  "writing": {
+   "wall_s": 4.938041932997294,
+   "items": [
+    {
+     "prompt": "Summarise these notes as: one sentence of context, then a bullet list of actions with owner and deadline. Do not add anything that is not in the notes.\n\nWeds call re website move. Dana says hosting contract ends 31 Jan so must be off by then. Luis to test the checkout on staging by Fri 16th. We talked about a new logo but parked it. Dana will tell customers about downtime, email out by 20th. Nobody has picked up DNS yet!! Budget ok'd, 4k. Next call Weds 21st.",
+     "max_tokens": 350,
+     "reply": "**Context:** The team is coordinating a website move, testing, communication, and DNS updates with key deadlines and budget approvals.\n\n- **Website hosting move:** *Dana* – Ensure website is off legacy hosting by **31 Jan**\n- **Checkout testing:** *Luis* – Test checkout on staging by **16th**\n- **Customer communication:** *Dana* – Send downtime email to customers by **20th**\n- **DNS update:** *Unassigned* – Pick up DNS changes (no deadline mentioned)\n- **Next call:** *Team* – Follow-up on **21st**",
+     "finish_reason": "stop",
+     "prompt_tokens": 124,
+     "completion_tokens": 128,
+     "ttft_s": 0.12371448002522811,
+     "total_s": 4.93714427103987,
+     "decode_tps": 26.384512813934528,
+     "score": {
+      "words": 77,
+      "reply": "**Context:** The team is coordinating a website move, testing, communication, and DNS updates with key deadlines and budget approvals.\n\n- **Website hosting move:** *Dana* – Ensure website is off legacy hosting by **31 Jan**\n- **Checkout testing:** *Luis* – Test checkout on staging by **16th**\n- **Customer communication:** *Dana* – Send downtime email to customers by **20th**\n- **DNS update:** *Unassigned* – Pick up DNS changes (no deadline mentioned)\n- **Next call:** *Team* – Follow-up on **21st**"
+     }
+    },
+    {
+     "prompt": "Rewrite as a polite, firm email of under 90 words. Keep every fact and add none.\n\nthis is the 3rd time ive asked. invoice 2041 for 482.50 was due 2 april. pay by friday or we stop work on the brochure. call me if theres a problem, sam",
+     "max_tokens": 350,
+     "reply": "**Subject:** Urgent: Final Reminder for Invoice #2041\n\nDear [Recipient],\n\nThis is the third reminder for **Invoice #2041 (£482.50)**, due **2 April**. Payment is required by **Friday** to continue work on the brochure.\n\nPlease confirm receipt or call me at your earliest convenience if there’s an issue. I look forward to resolving this promptly.\n\nBest regards,\nSam",
+     "finish_reason": "stop",
+     "prompt_tokens": 77,
+     "completion_tokens": 94,
+     "ttft_s": 0.08907951397122815,
+     "total_s": 3.574798382993322,
+     "decode_tps": 26.680292787378697,
+     "score": {
+      "words": 56,
+      "reply": "**Subject:** Urgent: Final Reminder for Invoice #2041\n\nDear [Recipient],\n\nThis is the third reminder for **Invoice #2041 (£482.50)**, due **2 April**. Payment is required by **Friday** to continue work on the brochure.\n\nPlease confirm receipt or call me at your earliest convenience if there’s an issue. I look forward to resolving this promptly.\n\nBest regards,\nSam"
+     }
+    },
+    {
+     "prompt": "Rewrite in plain English for a tenant, in at most two sentences.\n\nThe lessee shall indemnify the lessor against all losses arising from any breach of the covenants herein, save to the extent that such losses are attributable to the negligence of the lessor.",
+     "max_tokens": 350,
+     "reply": "If you break any rules in your lease, you’ll have to pay for any damages the landlord suffers—unless the landlord was also at fault.",
+     "finish_reason": "stop",
+     "prompt_tokens": 58,
+     "completion_tokens": 32,
+     "ttft_s": 0.12244434596505016,
+     "total_s": 1.263013448973652,
+     "decode_tps": 27.17941413477532,
+     "score": {
+      "words": 24,
+      "reply": "If you break any rules in your lease, you’ll have to pay for any damages the landlord suffers—unless the landlord was also at fault."
+     }
+    },
+    {
+     "prompt": "Write a 40 to 60 word product description for a steel water bottle: 750 ml, keeps drinks cold for 24 hours, dishwasher safe, comes in green or black. Do not claim anything else.",
+     "max_tokens": 350,
+     "reply": "**Durable 750ml Steel Water Bottle**\n\nStay hydrated with this sturdy **750ml stainless steel water bottle**, keeping drinks cold for **24 hours**. Dishwasher safe for easy cleaning. Choose from sleek **green or black** finishes. Perfect for on-the-go refreshment.",
+     "finish_reason": "stop",
+     "prompt_tokens": 53,
+     "completion_tokens": 68,
+     "ttft_s": 0.12285703502129763,
+     "total_s": 2.6274286440457217,
+     "decode_tps": 26.751081805202492,
+     "score": {
+      "words": 37,
+      "reply": "**Durable 750ml Steel Water Bottle**\n\nStay hydrated with this sturdy **750ml stainless steel water bottle**, keeping drinks cold for **24 hours**. Dishwasher safe for easy cleaning. Choose from sleek **green or black** finishes. Perfect for on-the-go refreshment."
+     }
+    }
+   ],
+   "output_tokens": 322
+  }
+ }
+}
