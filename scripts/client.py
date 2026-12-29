@@ -62,6 +62,28 @@ def aws(meta, *args, timeout=60):
     return json.loads(out) if out.strip() else {}
 
 
+def listener_owners(port):
+    """User IDs listening on a local port. Linux only: elsewhere this is None, for unknown."""
+    owners = set()
+    try:
+        for table in ("/proc/net/tcp", "/proc/net/tcp6"):
+            for row in Path(table).read_text().splitlines()[1:]:
+                fields = row.split()
+                if fields[3] == "0A" and int(fields[1].rsplit(":", 1)[1], 16) == port:
+                    owners.add(int(fields[7]))
+    except FileNotFoundError:
+        return None if not owners else owners
+    return owners
+
+
+def api_key(meta, *ports):
+    """The key for programs of this user on these ports. Another account could be waiting there for it."""
+    for port in ports:
+        if listener_owners(port) not in (None, {os.getuid()}):
+            raise ClientError(f"Port {port} is not held by your own tunnel or gateway, so the API key was not sent.")
+    return aws(meta, "secretsmanager", "get-secret-value", "--secret-id", meta["api_secret_arn"])["SecretString"]
+
+
 def control(meta, action):
     with tempfile.TemporaryDirectory() as folder:
         target = Path(folder) / "response.json"
@@ -328,7 +350,7 @@ def cmd_smoke(meta, args):
     # Prove the endpoint enforces keys before sending it the real one.
     check("no key is rejected", request(port, "GET", "/v1/models")[0] in (401, 403))
     check("wrong key is rejected", request(port, "GET", "/v1/models", "not-the-key")[0] in (401, 403))
-    token = aws(meta, "secretsmanager", "get-secret-value", "--secret-id", meta["api_secret_arn"])["SecretString"]
+    token = api_key(meta, port)
     code, text = request(port, "GET", "/v1/models", token)
     check("model discovery", code == 200 and lists_model(text, model))
     body = {

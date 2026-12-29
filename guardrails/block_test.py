@@ -32,7 +32,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--metadata")
     meta = demo.client.load_metadata(parser.parse_args().metadata)
-    token = demo.client.aws(meta, "secretsmanager", "get-secret-value", "--secret-id", meta["api_secret_arn"])["SecretString"]
+    token = demo.client.api_key(meta, 18001)
     http = httpx.Client(headers={"Authorization": f"Bearer {token}"}, timeout=120)
 
     def ask(text):

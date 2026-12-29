@@ -15,6 +15,18 @@ automatic scanners. It was **not** an independent review.
 | Guardrail packages were not fully pinned | A later install could bring in different or altered code | Every package has a fixed version and checksum |
 | The notes held an AWS account number, a private host name and a support case number | Unneeded exposure in a public repository | Removed before the first commit |
 
+## Second review: separate AI reviewers
+
+After publication, the Claude Security scanner read the repository with separate AI reviewers and a panel that challenged each finding.
+It confirmed three low-severity issues. Its first planning step failed, so one reviewer read the whole project instead of several
+sharing it.
+
+| Problem | Fix |
+| --- | --- |
+| The load balancer read a request of any size before anyone checked the key | It refuses requests with no key, and stops reading at 1 MB |
+| The tests could send the API key to another account's program waiting on the tunnel's port | On Linux, the key is sent only if this user owns the port |
+| The README did not say to share only `/v1` over Tailscale | It does now. The local tunnel itself still passes on every path: see the known limits |
+
 ## Scanners
 
 | Tool | Looks for | Result |
@@ -33,6 +45,7 @@ automatic scanners. It was **not** an independent review.
 
 ## Known limits
 
+- Other programs on the same computer can use some vLLM paths through the tunnel without the key, and so keep the worker awake.
 - Personal data is hidden in each message on its own. If it is split across messages, or put in a JSON schema, our model still gets it.
 - The gateway reads a whole request before checking its size. Only a caller with the key gets that far.
 - Requests to the guard model alone do not count as activity, so the worker could stop during them.

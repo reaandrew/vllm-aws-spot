@@ -17,6 +17,7 @@ from starlette.responses import JSONResponse, StreamingResponse
 from starlette.routing import Route
 
 HEALTH_SECONDS = 5
+MAX_BODY = 1_000_000  # Bytes. The model reads 8,192 tokens, so real requests are far smaller.
 BUSY = 4  # Requests one server runs at once (max_num_seqs). More than this would queue.
 PASS_ON = {"authorization", "content-type", "accept"}
 
@@ -63,8 +64,14 @@ class Balancer:
         return ranked
 
     async def forward(self, request):
-        body = await request.body()
         headers = {k: v for k, v in request.headers.items() if k in PASS_ON}
+        if "authorization" not in headers and request.url.path.startswith("/v1/"):
+            return problem(401, "An API key is needed.")
+        body = b""
+        async for chunk in request.stream():
+            body += chunk
+            if len(body) > MAX_BODY:
+                return problem(413, "The request is too large.")
         for server in self.order(conversation(body, headers.get("authorization", ""))):
             self.active[server] += 1
             try:
@@ -82,7 +89,7 @@ class Balancer:
             return Forwarded(answer.aiter_raw(), answer.status_code, finish=partial(self.finish, server, answer),
                              headers={"content-type": answer.headers.get("content-type", "application/json"),
                                       "x-served-by": server.rsplit(":", 1)[1]})
-        return JSONResponse({"error": {"message": "No model server is available.", "code": 503}}, 503)
+        return problem(503, "No model server is available.")
 
     async def finish(self, server, answer):
         self.active[server] -= 1
@@ -90,6 +97,10 @@ class Balancer:
 
     async def health(self, _request):
         return JSONResponse({"healthy": len(self.healthy), "servers": len(self.active)}, 200 if self.healthy else 503)
+
+
+def problem(status, message):
+    return JSONResponse({"error": {"message": message, "code": status}}, status)
 
 
 def conversation(body, auth):

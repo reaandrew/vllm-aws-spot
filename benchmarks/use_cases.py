@@ -169,7 +169,7 @@ def main():
     parser.add_argument("--port", type=int, default=18000)
     args = parser.parse_args()
     meta = client.load_metadata(args.metadata)
-    token = client.aws(meta, "secretsmanager", "get-secret-value", "--secret-id", meta["api_secret_arn"])["SecretString"]
+    token = client.api_key(meta, args.port)
     stamp = datetime.now(timezone.utc)
     report = {"started": stamp.isoformat(timespec="seconds"), "model": meta["served_model_name"], "cases": {}}
 

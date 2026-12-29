@@ -23,7 +23,7 @@ def main():
     parser.add_argument("--port", type=int, default=18002)
     args = parser.parse_args()
     meta = demo.client.load_metadata(args.metadata)
-    token = demo.client.aws(meta, "secretsmanager", "get-secret-value", "--secret-id", meta["api_secret_arn"])["SecretString"]
+    token = demo.client.api_key(meta, args.port)
     http = httpx.Client(headers={"Authorization": f"Bearer {token}"}, timeout=60)
 
     def judge(text):

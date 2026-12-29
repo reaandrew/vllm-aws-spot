@@ -75,7 +75,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--metadata")
     meta = client.load_metadata(parser.parse_args().metadata)
-    token = client.aws(meta, "secretsmanager", "get-secret-value", "--secret-id", meta["api_secret_arn"])["SecretString"]
+    token = client.api_key(meta, 18000, 18001)
     http = httpx.Client(headers={"Authorization": f"Bearer {token}"}, timeout=120)
     stamp = datetime.now(timezone.utc)
     report = {"started": stamp.isoformat(timespec="seconds")}

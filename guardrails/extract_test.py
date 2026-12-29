@@ -56,7 +56,7 @@ def main():
     parser.add_argument("--base", default="http://127.0.0.1:18000")
     args = parser.parse_args()
     meta = client.load_metadata(args.metadata)
-    token = client.aws(meta, "secretsmanager", "get-secret-value", "--secret-id", meta["api_secret_arn"])["SecretString"]
+    token = client.api_key(meta, httpx.URL(args.base).port)
     http = httpx.Client(headers={"Authorization": f"Bearer {token}"}, timeout=120)
 
     def ask(messages):

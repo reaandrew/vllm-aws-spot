@@ -50,7 +50,8 @@ class BalancerTest(unittest.IsolatedAsyncioTestCase):
         self.app = app = balancer.build([s.server_port for s in self.servers])
         self.balancer = app.state.balancer
         await self.balancer.probe()
-        self.client = httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://balancer")
+        self.client = httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://balancer",
+                                        headers={"Authorization": "Bearer x"})
 
     async def asyncTearDown(self):
         await self.client.aclose()
@@ -97,7 +98,7 @@ class BalancerTest(unittest.IsolatedAsyncioTestCase):
     async def test_a_client_that_hangs_up_frees_its_place(self):
         body = json.dumps({"messages": turns("x")}).encode()
         scope = {"type": "http", "asgi": {"version": "3.0", "spec_version": "2.4"}, "method": "POST", "path": "/v1/chat/completions",
-                 "raw_path": b"/v1/chat/completions", "query_string": b"", "headers": [], "app": None}
+                 "raw_path": b"/v1/chat/completions", "query_string": b"", "headers": [(b"authorization", b"Bearer x")], "app": None}
 
         async def receive():
             return {"type": "http.request", "body": body, "more_body": False}
@@ -108,6 +109,24 @@ class BalancerTest(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(ClientDisconnect):
             await self.app(scope, receive, send)
         self.assertEqual(set(self.balancer.active.values()), {0})
+
+    async def test_no_key_is_refused_before_reading(self):
+        async def body():
+            self.fail("the body was read")
+            yield b""
+        del self.client.headers["Authorization"]
+        self.assertEqual((await self.client.post("/v1/chat/completions", content=body())).status_code, 401)
+
+    async def test_endless_body_is_cut_off(self):
+        sent = 0
+
+        async def body():
+            nonlocal sent
+            while sent < 50:
+                sent += 1
+                yield b"x" * 100_000
+        self.assertEqual((await self.client.post("/v1/chat/completions", content=body())).status_code, 413)
+        self.assertLess(sent, 15)
 
     async def test_nothing_available(self):
         for server in list(self.servers):

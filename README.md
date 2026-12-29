@@ -160,8 +160,13 @@ aws-vault exec $AWS_PROFILE -- aws ce get-cost-and-usage --region us-east-1 --gr
 ### Always-on URL
 
 `tunnel` can run as a systemd user service with `Restart=always`, using `--metadata metadata.json`. With `tailscale serve`
-in front of it, the address stays the same across workers. It stops working when the `aws-vault` session expires and
-recovers after the next MFA sign-in.
+in front of it, the address stays the same across workers. **Share only `/v1`**, because vLLM answers some other paths without a key:
+
+```bash
+tailscale serve --bg --https=8444 --set-path=/v1 http://127.0.0.1:18000/v1
+```
+
+The address stops working when the `aws-vault` session expires and recovers after the next MFA sign-in.
 
 ### Change something
 

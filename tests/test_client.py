@@ -166,6 +166,29 @@ class TunnelTests(unittest.TestCase):
             self.assertFalse(client.port_free(taken.getsockname()[1]))
 
 
+class ApiKeyTests(unittest.TestCase):
+    def test_key_goes_only_to_this_users_listener(self):
+        me = client.os.getuid()
+        for owners, allowed in (({me}, True), (None, True), (set(), False), ({me + 1}, False), ({me, me + 1}, False)):
+            with self.subTest(owners=owners), mock.patch.object(client, "listener_owners", return_value=owners), \
+                    mock.patch.object(client, "aws", return_value={"SecretString": "k"}) as fetch:
+                if allowed:
+                    self.assertEqual(client.api_key({"api_secret_arn": "a"}, 18000), "k")
+                else:
+                    with self.assertRaises(client.ClientError):
+                        client.api_key({"api_secret_arn": "a"}, 18000)
+                    fetch.assert_not_called()
+
+    @unittest.skipUnless(sys.platform == "linux", "reads /proc")
+    def test_finds_a_real_listener(self):
+        with socket.socket() as server:
+            server.bind(("127.0.0.1", 0))
+            port = server.getsockname()[1]
+            self.assertEqual(client.listener_owners(port), set())
+            server.listen()
+            self.assertEqual(client.listener_owners(port), {client.os.getuid()})
+
+
 class SmokeTests(unittest.TestCase):
     """Runs the real HTTP path against a loopback server."""
 
