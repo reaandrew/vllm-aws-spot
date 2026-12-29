@@ -7,9 +7,11 @@ automatic scanners. It was **not** an independent review.
 
 | Problem | Risk | Fix |
 | --- | --- | --- |
-| The direct private address passed on every vLLM path. vLLM's key [protects only some of them](https://docs.vllm.ai/en/latest/usage/security/) | Another device on the private network could use the model without the key | Only `/v1` is passed on. The optional AWS load balancer and the guarded gateway already did this |
+| The direct private address passed on every vLLM path. vLLM's key [protects only some of them](https://docs.vllm.ai/en/latest/usage/security/) | Another device on the private network could use the model without the key | Confirmed live: `/invocations` answered without a key. Only `/v1` is passed on now. The optional AWS load balancer and the guarded gateway already did this |
 | The load balancer lost count when a client hung up mid-reply | A server could look full for ever, so conversations would move for no reason | The place is always freed. A test failed before the fix and passes now |
 | The gateway checked each message alone, and did not check a requested reply format | An attack split across messages, or hidden in a JSON schema, could get through | All the caller's text is now also checked together |
+| Requests arriving together at start-up each loaded their own copy of a model | The gateway could run out of memory and stop | Each model loads once, with tests |
+| A library used by Presidio downloaded a public list of web domains on first use | An unexpected outside connection, though it sent no message text | It uses its built-in copy. The first pipeline run caught this |
 | Guardrail packages were not fully pinned | A later install could bring in different or altered code | Every package has a fixed version and checksum |
 | The notes held an AWS account number, a private host name and a support case number | Unneeded exposure in a public repository | Removed before the first commit |
 

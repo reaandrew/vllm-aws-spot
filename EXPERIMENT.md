@@ -51,6 +51,8 @@
 | 07:55 | The worker stopped itself after 30 idle minutes. |
 | 08:11 | Started a worker to test the larger 4B guard model. |
 | 08:23 | The 4B guard passed its test. The worker was stopped at once to save money. |
+| 09:00 | First normal scheduled start. |
+| 09:20 | The guarded address passed its full test with the 4B guard connected. |
 
 ### Problems found
 
@@ -193,7 +195,6 @@ take a day to appear. The README has the command to look them up by tag.
 
 - The tunnel needs a new MFA code after each AWS sign-in expires, at most every 8 hours. 
 - If a worker stops reporting activity, nothing ends it automatically. It keeps billing and sends an alert email.
-- The guard model has not yet been tested end to end through the guarded address.
 
 ## Repeat the tests
 

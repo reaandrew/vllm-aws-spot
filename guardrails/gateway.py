@@ -14,11 +14,15 @@ os.environ["NEMO_GUARDRAILS_NO_USAGE_STATS"] = "1"
 os.environ["OTEL_SDK_DISABLED"] = "true"
 
 import httpx
+import tldextract.tldextract
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 from nemoguardrails import LLMRails, RailsConfig
 from nemoguardrails.rails.llm.options import RailStatus, RailType
+
+# Presidio checks email domains with this library, which downloads a domain list on first use. Use its built-in copy.
+tldextract.tldextract.TLD_EXTRACTOR = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None)
 
 UPSTREAM = "http://127.0.0.1:18000"
 GUARD = "http://127.0.0.1:18002"
@@ -57,8 +61,9 @@ async def rails_for(auth):
         answer = await upstream("GET", "/v1/models", auth)
         if answer.status_code != 200:
             raise HTTPException(answer.status_code, "The model did not accept this API key.")
-        engines.clear()
-        engines[auth] = build_rails(auth.removeprefix("Bearer "))
+        if auth not in engines:  # Another request may have built them meanwhile. Each set needs about 500 MB.
+            engines.clear()
+            engines[auth] = build_rails(auth.removeprefix("Bearer "))
     return engines[auth]
 
 

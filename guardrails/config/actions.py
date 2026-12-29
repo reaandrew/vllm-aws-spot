@@ -1,6 +1,7 @@
 """Extra checks for NeMo, which loads this file by its name."""
 import asyncio
 import re
+import threading
 from functools import lru_cache
 from pathlib import Path
 
@@ -15,8 +16,16 @@ WINDOW, OVERLAP, THRESHOLD = 512, 64, 0.5
 GUARD_CHARS, GUARD_OVERLAP = 3000, 300  # The guard model reads 4,096 tokens at once.
 
 
-@lru_cache(maxsize=1)
+LOADING = threading.Lock()
+
+
 def detector():
+    with LOADING:  # lru_cache alone lets simultaneous first calls each load a copy, at about 500 MB.
+        return load_detector()
+
+
+@lru_cache(maxsize=1)
+def load_detector():
     session = onnxruntime.InferenceSession(str(DETECTOR / "model_quantized.onnx"), providers=["CPUExecutionProvider"])
     tokenizer = Tokenizer.from_file(str(DETECTOR / "tokenizer.json"))
     tokenizer.no_truncation()  # The file sets a limit that would hide an attack at the end of a long message.

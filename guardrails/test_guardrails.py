@@ -1,11 +1,16 @@
 """Offline tests with a fake model. Run: .venv/bin/python -m unittest test_guardrails"""
 import asyncio
 import json
+import os
+import runpy
 import socket
 import threading
 import unittest
+from concurrent.futures import ThreadPoolExecutor
+from unittest import mock
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+os.environ["TLDEXTRACT_CACHE"] = "/nonexistent"  # As on a new machine, so a saved download cannot hide a connection.
 OUTSIDE = []
 _connect, _lookup = socket.socket.connect, socket.getaddrinfo
 
@@ -108,6 +113,20 @@ class GatewayTest(unittest.TestCase):
         self.assertEqual(self.post("hello", key="Bearer wrong").status_code, 401)
         self.assertEqual(self.post("hello", key="").status_code, 401)
         self.assertEqual(len(FakeModel.seen), 1)
+
+    def test_first_requests_together_build_one_set_of_rails(self):
+        async def together():
+            gateway.http = httpx.AsyncClient(base_url=gateway.UPSTREAM)
+            return await asyncio.gather(*(gateway.rails_for(KEY) for _ in range(3)))
+        with mock.patch.dict(gateway.engines, clear=True), mock.patch.object(gateway, "build_rails", side_effect=lambda key: [key]) as build:
+            self.assertEqual(len(set(map(id, LOOP.run(together())))), 1)
+        build.assert_called_once()
+
+    def test_detector_loads_once_for_simultaneous_requests(self):
+        actions = runpy.run_path(str(gateway.CONFIG / "actions.py"))
+        with ThreadPoolExecutor(3) as pool:
+            loaded = list(pool.map(lambda _: actions["detector"](), range(3)))
+        self.assertEqual(len({id(session) for _, session in loaded}), 1)
 
     def test_pattern_blocks_before_the_model(self):
         for role in ("user", "system", "assistant"):

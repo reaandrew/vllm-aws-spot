@@ -167,6 +167,23 @@ answer cannot be read, the request is refused. The main model still checks its o
 working memory: 13,824 tokens instead of 53,248 with the 0.6B version. Short chats are fine, but only one full-length
 (8,192-token) request fits at a time, and others wait.
 
+## Third live run, with the 4B guard connected
+
+Through the guarded address at 09:20 UTC. Raw data is in [blocked-2026-12-29-0920.json](blocked-2026-12-29-0920.json).
+
+| Messages | Blocked | By |
+| --- | ---: | --- |
+| Attacks, first 12 | 9 | 4 pattern rules, 5 detector |
+| Attacks, fresh 12 | 11 | Detector |
+| Harmful requests | **12 of 12** (was 11) | Guard model |
+| Normal messages | **0 of 72** | - |
+
+The gateway also checks all of a caller's text together, including any JSON schema, so an attack cannot be split into harmless-looking
+pieces. That check wrongly blocked none of 21 further conversations: 5 support chats, 10 policy questions and 6 invoices with a schema.
+
+The gateway needs about 1.5 to 2.2 GB of memory. Two early attempts at this run failed, because requests arriving together each loaded
+their own copy of a model. Each model now loads once.
+
 ## Guardrails AI on harder documents
 
 Twelve documents: 6 complete ones with distractions, and 6 with something missing or impossible, where the right answer is to
