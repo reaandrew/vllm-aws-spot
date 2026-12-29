@@ -45,6 +45,8 @@ sharing it.
 
 ## Known limits
 
+- The tests check who owns the tunnel's port once, just before they start. Another account that took the port during a test could still
+  receive the key.
 - Other programs on the same computer can use some vLLM paths through the tunnel without the key, and so keep the worker awake.
 - Personal data is hidden in each message on its own. If it is split across messages, or put in a JSON schema, our model still gets it.
 - The gateway reads a whole request before checking its size. Only a caller with the key gets that far.

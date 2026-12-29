@@ -64,24 +64,20 @@ def aws(meta, *args, timeout=60):
 
 def listener_owners(port):
     """User IDs listening on a local port. Linux only: elsewhere this is None, for unknown."""
-    owners = set()
-    try:
-        for table in ("/proc/net/tcp", "/proc/net/tcp6"):
-            for row in Path(table).read_text().splitlines()[1:]:
-                fields = row.split()
-                if fields[3] == "0A" and int(fields[1].rsplit(":", 1)[1], 16) == port:
-                    owners.add(int(fields[7]))
-    except FileNotFoundError:
-        return None if not owners else owners
-    return owners
+    tables = [t for t in (Path("/proc/net/tcp"), Path("/proc/net/tcp6")) if t.exists()]
+    rows = [row.split() for table in tables for row in table.read_text().splitlines()[1:]]
+    owners = {int(r[7]) for r in rows if r[3] == "0A" and int(r[1].rsplit(":", 1)[1], 16) == port}
+    return owners if tables else None
 
 
 def api_key(meta, *ports):
     """The key for programs of this user on these ports. Another account could be waiting there for it."""
+    # shortcut: checked once, after the slow fetch. If this computer gets other users, move the tunnel to a private Unix socket.
+    key = aws(meta, "secretsmanager", "get-secret-value", "--secret-id", meta["api_secret_arn"])["SecretString"]
     for port in ports:
         if listener_owners(port) not in (None, {os.getuid()}):
             raise ClientError(f"Port {port} is not held by your own tunnel or gateway, so the API key was not sent.")
-    return aws(meta, "secretsmanager", "get-secret-value", "--secret-id", meta["api_secret_arn"])["SecretString"]
+    return key
 
 
 def control(meta, action):

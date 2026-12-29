@@ -170,14 +170,13 @@ class ApiKeyTests(unittest.TestCase):
     def test_key_goes_only_to_this_users_listener(self):
         me = client.os.getuid()
         for owners, allowed in (({me}, True), (None, True), (set(), False), ({me + 1}, False), ({me, me + 1}, False)):
-            with self.subTest(owners=owners), mock.patch.object(client, "listener_owners", return_value=owners), \
-                    mock.patch.object(client, "aws", return_value={"SecretString": "k"}) as fetch:
+            with self.subTest(owners=owners), mock.patch.object(client, "aws", return_value={"SecretString": "k"}) as fetch, \
+                    mock.patch.object(client, "listener_owners", side_effect=lambda port: fetch.assert_called_once() or owners):
                 if allowed:
                     self.assertEqual(client.api_key({"api_secret_arn": "a"}, 18000), "k")
                 else:
                     with self.assertRaises(client.ClientError):
                         client.api_key({"api_secret_arn": "a"}, 18000)
-                    fetch.assert_not_called()
 
     @unittest.skipUnless(sys.platform == "linux", "reads /proc")
     def test_finds_a_real_listener(self):
